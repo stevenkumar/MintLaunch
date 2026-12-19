@@ -13,6 +13,7 @@ import {
 import { ApiRequestError, apiRequest } from "@/lib/api";
 import { clearStoredSession, readStoredSession } from "@/lib/auth-storage";
 import { useOnline } from "@/lib/useOnline";
+import { MediaPicker } from "@/components/MediaPicker";
 
 /** Per-view state — all four mandatory UI states live here (§6). */
 type EditorState =
@@ -244,18 +245,7 @@ function ScalarControl({
   }
 
   if (type === "image") {
-    return (
-      <>
-        <input
-          className={INPUT_CLASS}
-          value={text}
-          maxLength={2048}
-          placeholder="https://…/image.png"
-          onChange={(event) => onChange(event.target.value)}
-        />
-        <p className={HINT_CLASS}>Paste an image URL — the media picker ships with Phase 7.</p>
-      </>
-    );
+    return <MediaPicker field={field} value={value} onChange={onChange} />;
   }
 
   const inputType =

@@ -54,6 +54,37 @@ export async function apiRequest<T>(path: string, options: ApiRequestOptions = {
     throw new ApiRequestError(ERROR_CODES.SERVICE_UNAVAILABLE, "Could not reach the MintLaunch API.", 0);
   }
 
+  return readEnvelope<T>(response);
+}
+
+/**
+ * Multipart upload (Phase 7) — `FormData` sets its own boundary, so the
+ * content-type header must NOT be forced to JSON. Envelope handling is
+ * identical to `apiRequest`.
+ */
+export async function apiUpload<T>(path: string, file: File, accessToken: string): Promise<T> {
+  const form = new FormData();
+  form.append("file", file);
+
+  let response: Response;
+  try {
+    response = await fetch(`${API_BASE}/api/v1${path}`, {
+      method: "POST",
+      headers: {
+        accept: "application/json",
+        authorization: `Bearer ${accessToken}`,
+      },
+      body: form,
+    });
+  } catch {
+    throw new ApiRequestError(ERROR_CODES.SERVICE_UNAVAILABLE, "Could not reach the MintLaunch API.", 0);
+  }
+
+  return readEnvelope<T>(response);
+}
+
+/** Unwrap `{success,data}` / `{success:false,error}` exactly once. */
+async function readEnvelope<T>(response: Response): Promise<T> {
   let payload: unknown;
   try {
     payload = await response.json();

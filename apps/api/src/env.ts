@@ -29,6 +29,13 @@ const envSchema = z.object({
     .min(1, "REFRESH_TOKEN_TTL_DAYS must be at least 1")
     .max(365, "REFRESH_TOKEN_TTL_DAYS must be at most 365")
     .default(30),
+
+  // Media (Phase 7) — absolute base URL baked into stored asset URLs, so an
+  // image uploaded on localhost:3000's origin still resolves to the API host.
+  PUBLIC_API_URL: z
+    .string()
+    .url("PUBLIC_API_URL must be an absolute URL")
+    .default("http://localhost:4000"),
 });
 
 export type AppEnv = z.infer<typeof envSchema>;

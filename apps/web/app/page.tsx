@@ -18,10 +18,11 @@ const WORKSPACE_CHECKS: readonly { label: string; detail: string }[] = [
   { label: "Dashboard & leads inbox (Phase 4)", detail: "GET /sites · GET/PATCH /leads + /dashboard" },
   { label: "Site editor (Phase 5)", detail: "PATCH /sites/:id + fieldsSchema form + live preview" },
   { label: "Publish flow (Phase 6)", detail: "POST /sites/:id/publish · unpublish + slug claiming" },
+  { label: "Media upload (Phase 7)", detail: "POST/GET/DELETE /api/v1/media + editor media picker" },
 ];
 
 const PENDING: readonly string[] = [
-  "Media and notifications",
+  "Notifications",
 ];
 
 const HEALTH_COMMAND = "curl.exe -s http://localhost:4000/api/v1/health";
@@ -68,7 +69,7 @@ export default function HomePage(): ReactNode {
             Sign in
           </Link>
           <span className="rounded-full border border-neutral-300 px-3 py-1 font-mono text-xs text-neutral-600">
-            Phase 6
+            Phase 7
           </span>
         </div>
       </header>
@@ -81,10 +82,11 @@ export default function HomePage(): ReactNode {
           Global white-label website templates with instant previews.
         </p>
         <p className="mt-3 text-sm leading-relaxed text-neutral-500">
-          Phases 1–6 complete and gated: scaffold, auth, the template catalogue, instant previews
+          Phases 1–7 complete and gated: scaffold, auth, the template catalogue, instant previews
           with four full template designs, lead capture, the owner dashboard with its leads inbox,
-          the schema-driven site editor with live preview, and the publish flow that takes a site
-          from preview to a claimed public URL — all wired through the shared API envelope.
+          the schema-driven site editor with live preview, the publish flow that takes a site
+          from preview to a claimed public URL, and media upload with the editor&apos;s image
+          picker — all wired through the shared API envelope.
         </p>
       </section>
 

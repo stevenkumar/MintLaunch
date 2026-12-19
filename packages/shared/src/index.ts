@@ -13,3 +13,4 @@ export * from "./templates";
 export * from "./sites";
 export * from "./leads";
 export * from "./fields";
+export * from "./media";

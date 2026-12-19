@@ -3,6 +3,9 @@
 .env.*
 !.env.example
 
+# --- Media uploads (Phase 7): local storage, regenerable from the API ---
+uploads/
+
 # --- Dependencies ---
 node_modules/
 .npm/

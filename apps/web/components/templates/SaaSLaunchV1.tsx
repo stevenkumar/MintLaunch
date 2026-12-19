@@ -1,11 +1,9 @@
 /**
  * TemplateSaaSLaunchV1 — the SAAS starter (docs/AGENTS.md §5).
  *
- * Conversion-focused dark page: benefit-led hero with a mock product window,
- * feature grid, pricing tiers, social proof, FAQ and a repeated signup CTA.
- *
- * No <img> elements: thumbnail/hero assets ship with media support, so the
- * screenshot slot renders as a styled mock window instead of a broken image.
+ * Conversion-focused dark page: benefit-led hero with a product screenshot
+ * (styled mock window when none is set), feature grid, pricing tiers, social
+ * proof, FAQ and a repeated signup CTA.
  */
 
 import type { ReactNode } from "react";
@@ -14,7 +12,13 @@ import type { TemplateUiProps } from "./types";
 
 interface SaasData {
   product: { name: string; tagline: string };
-  hero: { headline: string; subheadline: string; ctaLabel: string; ctaHref: string };
+  hero: {
+    headline: string;
+    subheadline: string;
+    ctaLabel: string;
+    ctaHref: string;
+    screenshot: string;
+  };
   features: { title: string; blurb: string; icon: string }[];
   pricing: { plan: string; price: string; period: string; features: string[] }[];
   socialProof: { quote: string; author: string; logos: string[] };
@@ -49,6 +53,7 @@ function toData(content: unknown): SaasData {
       subheadline: txt(hero.subheadline),
       ctaLabel: txt(hero.ctaLabel, "Start free trial"),
       ctaHref: txt(hero.ctaHref, "#pricing"),
+      screenshot: txt(hero.screenshot),
     },
     features: recList(root.features).map((item) => ({
       title: txt(item.title),
@@ -106,10 +111,9 @@ export function TemplateSaaSLaunchV1({ content }: TemplateUiProps): ReactNode {
           {data.hero.ctaLabel} →
         </a>
 
-        {/* Screenshot slot — styled mock window until media support ships. */}
+        {/* Screenshot slot — the stored image when set, mock window otherwise. */}
         <div
           className="mt-8 overflow-hidden rounded-xl border border-neutral-800 bg-neutral-900 shadow-2xl"
-          aria-hidden="true"
         >
           <div className="flex items-center gap-1.5 border-b border-neutral-800 px-4 py-2.5">
             <span className="h-2.5 w-2.5 rounded-full bg-neutral-700" />
@@ -117,19 +121,29 @@ export function TemplateSaaSLaunchV1({ content }: TemplateUiProps): ReactNode {
             <span className="h-2.5 w-2.5 rounded-full bg-neutral-700" />
             <span className="ml-3 h-4 flex-1 rounded bg-neutral-800" />
           </div>
-          <div className="space-y-2 p-4">
-            <div className="h-3 w-1/3 rounded bg-neutral-800" />
-            <div className="h-2.5 w-2/3 rounded bg-neutral-800" />
-            <div
-              className="h-24 rounded-lg"
-              style={{ background: `linear-gradient(120deg, ${data.accent}40, transparent)` }}
+          {data.hero.screenshot.length > 0 ? (
+            // eslint-disable-next-line @next/next/no-img-element -- template content is user-supplied media
+            <img
+              src={data.hero.screenshot}
+              alt={`${data.product.name} product screenshot`}
+              loading="lazy"
+              className="block max-h-[28rem] w-full object-cover object-top"
             />
-            <div className="grid grid-cols-3 gap-2">
-              <div className="h-10 rounded bg-neutral-800" />
-              <div className="h-10 rounded bg-neutral-800" />
-              <div className="h-10 rounded bg-neutral-800" />
+          ) : (
+            <div className="space-y-2 p-4">
+              <div className="h-3 w-1/3 rounded bg-neutral-800" />
+              <div className="h-2.5 w-2/3 rounded bg-neutral-800" />
+              <div
+                className="h-24 rounded-lg"
+                style={{ background: `linear-gradient(120deg, ${data.accent}40, transparent)` }}
+              />
+              <div className="grid grid-cols-3 gap-2">
+                <div className="h-10 rounded bg-neutral-800" />
+                <div className="h-10 rounded bg-neutral-800" />
+                <div className="h-10 rounded bg-neutral-800" />
+              </div>
             </div>
-          </div>
+          )}
         </div>
       </header>
 

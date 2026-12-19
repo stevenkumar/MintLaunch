@@ -19,7 +19,10 @@ Read this end to end **before** creating, editing or deleting any file.
 | What it is | A global **white-label website template** and **instant-preview** platform |
 | Shape | npm-workspaces monorepo |
 
-### Current phase: **Phase 7 — Media upload (scheduled 2026-12-19)**
+### Current phase: **Phase 7 — Media upload (complete, gated 2026-12-19)**
+
+No further phase is scheduled. Notifications remain explicitly out of scope
+until the user schedules them.
 
 Phase 1 is complete and its gate passed:
 
@@ -122,10 +125,33 @@ preview link is meant to be shareable. `LIVE` marks the site as officially
 published (dashboard/editor badges); the custom-domain launch runtime is
 future work outside V1.
 
-**Still out of scope until explicitly scheduled:** notifications. Media
-upload is scheduled as Phase 7. Do not "scaffold them helpfully". Empty
-`src/core/*` and `src/modules/*` directories exist to mark the boundary —
-they are not an invitation to fill them.
+Phase 7 (media upload) is complete and its gate passed:
+
+1. `core/media/storage.ts` — local-disk storage under `apps/api/uploads/`
+   (git-ignored): 5 MB cap, MIME allow-list (jpeg/png/webp/gif/svg/avif),
+   `<uuid>.<ext>` keys (path-traversal guard), and an `express.static`
+   mount at `GET /uploads/:key` that overrides helmet's default
+   `Cross-Origin-Resource-Policy` so previews on another origin can render
+   the images.
+2. `modules/media/` — `POST /api/v1/media` (multipart `file` field,
+   requireAuth, multer errors mapped to the envelope), `GET /api/v1/media`
+   (the caller's library, newest first, 100 max) and `DELETE /api/v1/media/:id`
+   (owner-only; non-owned ids 404; bytes removed with the row).
+3. `packages/shared/src/media.ts` — `MediaAsset` / `MediaUploadResult`;
+   `PUBLIC_API_URL` env (baked into stored URLs so uploads resolve from any
+   origin) documented in `.env.example`.
+4. The editor's `image` fields render `components/MediaPicker.tsx` — paste a
+   URL, upload from the device, or pick from the stored library (four UI
+   states: loading skeleton, empty, error + Retry, offline banner). Deleting
+   the currently-used asset clears the field so a dead URL is never saved.
+5. Template renderers now show real images: `StudioAgencyV1` work-item
+   `cover` and `SaaSLaunchV1` `hero.screenshot` (styled mock window remains
+   the fallback when no image is set).
+
+**Still out of scope until explicitly scheduled:** notifications. Do not
+"scaffold them helpfully". Empty `src/core/*` and `src/modules/*`
+directories exist to mark the boundary — they are not an invitation to fill
+them.
 
 ---
 
@@ -138,14 +164,15 @@ frequently broken rule; check it before every edit.**
 apps/api/src/
 ├── core/        # 80% - reusable infrastructure. MintLaunch-agnostic.
 │   ├── auth/        # sessions, tokens, guards        (Phase 2A)
-│   ├── media/       # uploads, storage, transforms    (Phase 2+)
-│   ├── notify/      # email/SMS/webhook dispatch      (Phase 2+)
+│   ├── media/       # upload storage + static mount    (Phase 7)
+│   ├── notify/      # email/SMS/webhook dispatch      (unscheduled)
 │   └── utils/       # response envelope, logger, helpers
 └── modules/     # 20% - MintLaunch product logic. Knows about templates/sites/leads.
     ├── auth/        # register/login/refresh/logout/me (Phase 2A)
     ├── templates/   # list + detail (Phase 2B)
     ├── sites/       # instantiate, read, owner list/edit/publish (Phase 2C/4/5/6)
     ├── leads/       # public capture + owner inbox (Phase 2D/4)
+    ├── media/       # upload + library + delete (Phase 7)
     └── previews/    # (not used — template renderers live in apps/web/components/templates)
 ```
 
@@ -468,6 +495,30 @@ git status                 # must show NO .env staged
 
 No Prisma migration is expected in Phase 6 — `SiteInstance.status` and
 `slug` already exist; only routes, validation and views were added.
+
+### Phase 7 gate (media upload)
+
+```powershell
+# same install/typecheck/lint/build steps as Phase 2A, then:
+# login as dev@mintlaunch.app and keep $token
+curl.exe -s -i -X POST http://localhost:4000/api/v1/media -F "file=@$env:TEMP\test.png;type=image/png"                     # anon -> 401
+curl.exe -s -X POST http://localhost:4000/api/v1/media -H "Authorization: Bearer $token" -F "file=@$env:TEMP\test.png;type=image/png"   # 201, absolute http://localhost:4000/uploads/<uuid>.png
+curl.exe -s -i <assetUrl>                                                                                                 # 200, Content-Type image/*, Cross-Origin-Resource-Policy: cross-origin
+curl.exe -s http://localhost:4000/api/v1/media -H "Authorization: Bearer $token"                                          # lists only the caller's assets
+# PATCH a site's image field to <assetUrl> -> 200; public GET shows it      # content round-trip
+# text file -> 400 (MIME allow-list); 6 MB file -> 400 (5 MB cap); no file field -> 400
+# 2nd user's library does NOT include the 1st user's asset (isolation)
+# DELETE another user's asset -> 404; owner DELETE -> 200, file gone, url 404
+# GET /uploads/..%2F..%2Fpackage.json -> not 200 (path traversal blocked)
+# web: /editor/<slug> image field -> "Upload image" writes the URL, library
+# thumbnail picker works, Save persists across reload, live preview renders
+# the image (naturalWidth > 0); library states: skeleton / empty / error+Retry
+git status                 # must show NO .env staged (uploads/ is git-ignored)
+```
+
+No Prisma migration is expected in Phase 7 — `MediaAsset` and its unique
+`key` index already exist in the Phase 1 migration; only routes, storage
+and views were added.
 
 ---
 

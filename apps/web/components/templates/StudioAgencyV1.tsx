@@ -13,7 +13,7 @@ interface AgencyData {
   studio: { name: string; founded: string };
   hero: { headline: string; subheadline: string; ctaLabel: string; ctaHref: string };
   services: { title: string; blurb: string }[];
-  work: { client: string; title: string; url: string }[];
+  work: { client: string; title: string; url: string; cover: string }[];
   testimonials: { quote: string; author: string; company: string }[];
   stats: { value: string; label: string }[];
   contact: { email: string; phone: string; city: string };
@@ -46,6 +46,7 @@ function toData(content: unknown): AgencyData {
       client: txt(item.client),
       title: txt(item.title),
       url: txt(item.url),
+      cover: txt(item.cover),
     })),
     testimonials: recList(root.testimonials).map((item) => ({
       quote: txt(item.quote),
@@ -147,14 +148,24 @@ export function TemplateStudioAgencyV1({ content }: TemplateUiProps): ReactNode 
               {data.work.map((item, index) => {
                 const inner = (
                   <>
-                    {/* Cover placeholder — real images ship with media support. */}
-                    <span
-                      className="block h-24 rounded-lg"
-                      style={{
-                        background: `linear-gradient(120deg, ${data.accent}33, ${data.accent}0d)`,
-                      }}
-                      aria-hidden="true"
-                    />
+                    {/* Cover — the stored image when set, gradient otherwise. */}
+                    {item.cover.length > 0 ? (
+                      // eslint-disable-next-line @next/next/no-img-element -- template content is user-supplied media
+                      <img
+                        src={item.cover}
+                        alt=""
+                        loading="lazy"
+                        className="block h-24 w-full rounded-lg object-cover"
+                      />
+                    ) : (
+                      <span
+                        className="block h-24 rounded-lg"
+                        style={{
+                          background: `linear-gradient(120deg, ${data.accent}33, ${data.accent}0d)`,
+                        }}
+                        aria-hidden="true"
+                      />
+                    )}
                     <span className="mt-3 block font-mono text-[10px] uppercase tracking-widest text-neutral-500">
                       {item.client}
                     </span>

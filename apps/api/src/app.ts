@@ -6,7 +6,7 @@
  *   -> routes -> 404 -> central error handler
  *
  * Mounted route groups (docs/AGENTS.md §1): health, auth (2A), templates
- * (2B), sites (2C), leads (2D).
+ * (2B), sites (2C), leads (2D), media (7) + the /uploads static mount.
  */
 
 import cors from "cors";
@@ -17,6 +17,7 @@ import { prisma } from "./db/prisma";
 import { corsOrigins } from "./env";
 import authRoutes from "./modules/auth/auth.routes";
 import leadRoutes from "./modules/leads/lead.routes";
+import mediaRoutes from "./modules/media/media.routes";
 import siteRoutes from "./modules/sites/site.routes";
 import templateRoutes from "./modules/templates/template.routes";
 import {
@@ -29,6 +30,7 @@ import {
 } from "./core/utils/response";
 import { logger } from "./core/utils/logger";
 import { withTimeout } from "./core/utils/withTimeout";
+import { uploadsStatic } from "./core/media/storage";
 
 /** A health probe must never hold a connection open. */
 const HEALTH_PROBE_TIMEOUT_MS = 2500;
@@ -54,6 +56,10 @@ export function createApp(): Express {
   app.use("/api/v1/templates", templateRoutes);
   app.use("/api/v1/sites", siteRoutes);
   app.use("/api/v1/leads", leadRoutes);
+  app.use("/api/v1/media", mediaRoutes);
+  // Stored uploads (Phase 7) — mounted after the API so a stray /uploads
+  // path can never shadow a route, and before 404 so real files resolve.
+  app.use("/uploads", uploadsStatic());
   registerHealthRoute(app);
 
   app.use(notFoundHandler);
