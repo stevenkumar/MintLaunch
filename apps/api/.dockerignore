@@ -1,0 +1,29 @@
+# Build context is the REPO ROOT (the Dockerfile does `COPY . .`).
+# Do NOT exclude apps/web: npm needs its package.json to satisfy the lockfile.
+
+# Never bake secrets into an image.
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+
+# Dependencies and build output are (re)produced inside the image.
+node_modules
+**/node_modules
+dist
+**/dist
+.next
+**/.next
+*.tsbuildinfo
+
+# VCS / editor / tooling noise.
+.git
+.github
+.idea
+.vscode
+coverage
+.turbo
+.cache
+*.log

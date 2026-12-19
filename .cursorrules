@@ -1,0 +1,14 @@
+MintLaunch rules: read docs/AGENTS.md FIRST and obey it strictly before creating, editing or deleting any file in this repository.
+
+Pointer file only - it carries no rules of its own. docs/AGENTS.md is the single authoritative rulebook.
+
+Non-negotiable rules (full text in docs/AGENTS.md):
+1. 80/20 backend boundary: reusable infrastructure in apps/api/src/core/ (auth/, media/, notify/, utils/); MintLaunch product logic in apps/api/src/modules/ (auth/, templates/, previews/, sites/, leads/). Never mix them.
+2. Locked V1 verticals: PORTFOLIO, AGENCY, LOCAL_BUSINESS, SAAS. Never add, rename or remove one.
+3. Single source of truth: shared TypeScript types, enums and API envelope helpers live in packages/shared/. The Prisma schema is the source of truth for persistence. Never use a silent any.
+4. API envelope: success is { success: true, data, meta }; failure is { success: false, error: { code, message, details } }. Never return a bare payload.
+5. Four mandatory UI states on every data-driven view: Loading, Empty, Error, Offline/Retry.
+6. Env hygiene: never commit a real .env file. Commit only .env.example. .gitignore must cover .env, node_modules, dist and .next.
+
+Project: MintLaunch (mintlaunch.app), a global white-label website template and instant-preview platform.
+Current phase: Phase 3 (template UIs) — apps/web/components/templates registry keyed by componentKey, rendered on /preview/[slug] with generic fallback. Core loop (2C+2D), templates (2B) and auth (2A) are complete. Media and notifications remain out of scope until scheduled.

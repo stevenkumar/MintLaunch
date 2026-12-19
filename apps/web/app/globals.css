@@ -1,0 +1,26 @@
+@import "tailwindcss";
+
+/*
+ * Phase 1 ships a static placeholder with no data fetching, so the four
+ * mandatory UI states (Loading / Empty / Error / Offline-Retry) defined in
+ * docs/AGENTS.md §6 are not exercised yet. The first view that fetches
+ * anything must implement all four.
+ */
+
+:root {
+  --ml-background: #fbfbfd;
+  --ml-foreground: #101014;
+  --ml-accent: #00b96b;
+  --ml-muted: #6b6b76;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--ml-background);
+  color: var(--ml-foreground);
+  font-feature-settings: "cv11", "ss01";
+  text-rendering: optimizeLegibility;
+}

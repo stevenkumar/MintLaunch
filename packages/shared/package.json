@@ -1,0 +1,19 @@
+{
+  "name": "@mintlaunch/shared",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Single source of truth for MintLaunch shared TypeScript types, enums and API envelope helpers.",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "eslint ."
+  },
+  "devDependencies": {
+    "typescript": "5.9.3"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "name": "mintlaunch",
+  "version": "0.1.0",
+  "private": true,
+  "description": "MintLaunch (mintlaunch.app) - white-label website template & instant-preview platform.",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "scripts": {
+    "build": "npm run build -w @mintlaunch/shared && npm run build -w @mintlaunch/api && npm run build -w @mintlaunch/web",
+    "typecheck": "npm run build -w @mintlaunch/shared && npm run typecheck --workspaces --if-present",
+    "lint": "npm run lint --workspaces --if-present",
+    "dev:api": "npm run build -w @mintlaunch/shared && npm run dev -w @mintlaunch/api",
+    "dev:web": "npm run build -w @mintlaunch/shared && npm run dev -w @mintlaunch/web",
+    "db:up": "docker compose up -d",
+    "db:down": "docker compose down",
+    "db:generate": "npm run db:generate -w @mintlaunch/api",
+    "db:migrate": "npm run db:migrate -w @mintlaunch/api",
+    "db:seed": "npm run db:seed -w @mintlaunch/api"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "eslint": "10.17.0",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.76.0"
+  }
+}

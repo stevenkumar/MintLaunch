@@ -1,0 +1,36 @@
+# MintLaunch - local PostgreSQL 16 for development.
+# Usage:  docker compose up -d      (or `npm run db:up`)
+#         docker compose down
+#
+# NOTE: this image is the DATABASE only. The Prisma engine constraint that
+# forces `node:20-slim` (glibc/OpenSSL) instead of alpine applies to the API
+# container, not to this one.
+
+name: mintlaunch
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: mintlaunch-postgres
+    restart: unless-stopped
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-mintlaunch}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-mintlaunch}
+      POSTGRES_DB: ${POSTGRES_DB:-mintlaunch}
+      PGDATA: /var/lib/postgresql/data
+    volumes:
+      - mintlaunch_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test:
+        - "CMD-SHELL"
+        - "pg_isready -U $${POSTGRES_USER:-mintlaunch} -d $${POSTGRES_DB:-mintlaunch}"
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+
+volumes:
+  mintlaunch_pgdata:
+    name: mintlaunch_pgdata

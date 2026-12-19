@@ -1,0 +1,63 @@
+/**
+ * Environment loading and validation (docs/AGENTS.md §7).
+ *
+ * Fails fast with a readable message instead of blowing up later inside a
+ * request handler. `import "dotenv/config"` must run before this module is
+ * evaluated — see the first line of `src/server.ts`.
+ */
+
+import { z } from "zod";
+
+const envSchema = z.object({
+  NODE_ENV: z.enum(["development", "test", "production"]).default("development"),
+  API_HOST: z.string().min(1).default("0.0.0.0"),
+  API_PORT: z.coerce.number().int().min(1).max(65535).default(4000),
+  DATABASE_URL: z.string().min(1, "DATABASE_URL must be set"),
+  CORS_ORIGINS: z.string().default("http://localhost:3000"),
+
+  // Auth (Phase 2A) — see docs/AGENTS.md §7 (fail fast, never log secrets).
+  JWT_SECRET: z.string().min(32, "JWT_SECRET must be at least 32 characters"),
+  JWT_ACCESS_TTL_SECONDS: z.coerce
+    .number()
+    .int()
+    .min(60, "JWT_ACCESS_TTL_SECONDS must be at least 60")
+    .max(86_400, "JWT_ACCESS_TTL_SECONDS must be at most 86400")
+    .default(900),
+  REFRESH_TOKEN_TTL_DAYS: z.coerce
+    .number()
+    .int()
+    .min(1, "REFRESH_TOKEN_TTL_DAYS must be at least 1")
+    .max(365, "REFRESH_TOKEN_TTL_DAYS must be at most 365")
+    .default(30),
+});
+
+export type AppEnv = z.infer<typeof envSchema>;
+
+function loadEnv(): AppEnv {
+  const result = envSchema.safeParse(process.env);
+
+  if (!result.success) {
+    const lines = result.error.issues.map((issue) => {
+      const path = issue.path.length > 0 ? issue.path.join(".") : "(root)";
+      return `  - ${path}: ${issue.message}`;
+    });
+
+    throw new Error(
+      `Invalid environment configuration.\n` +
+        `Copy apps/api/.env.example to apps/api/.env and fill it in.\n${lines.join("\n")}`,
+    );
+  }
+
+  return result.data;
+}
+
+export const env: AppEnv = loadEnv();
+
+/** Parsed, trimmed CORS allow-list derived from `CORS_ORIGINS`. */
+export const corsOrigins: readonly string[] = Object.freeze(
+  env.CORS_ORIGINS.split(",")
+    .map((origin) => origin.trim())
+    .filter((origin) => origin.length > 0),
+);
+
+export const isProduction: boolean = env.NODE_ENV === "production";
