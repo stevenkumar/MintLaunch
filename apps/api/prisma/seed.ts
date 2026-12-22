@@ -36,7 +36,7 @@ const templates: TemplateSeed[] = [
       name: "Developer Portfolio",
       category: TemplateCategory.PORTFOLIO,
       description:
-        "A typography-led portfolio for individual developers: hero, bio, project grid, social links and a contact CTA. Built for speed and accessibility.",
+        "A typography-led portfolio for individual developers: hero, bio, skills, experience, project grid, contact and social links. Built for speed and accessibility.",
       componentKey: "TemplateDevPortfolioV1",
       videoUrl: null,
       thumbnailUrl: "/templates/dev-portfolio-v1/thumbnail.png",
@@ -86,6 +86,13 @@ const templates: TemplateSeed[] = [
             maxLength: 1200,
           },
           {
+            key: "skills",
+            label: "Skills & tools",
+            type: "tags",
+            required: false,
+            maxItems: 20,
+          },
+          {
             key: "projects",
             label: "Projects",
             type: "list",
@@ -98,6 +105,20 @@ const templates: TemplateSeed[] = [
               { key: "tags", label: "Tags", type: "tags", required: false, maxItems: 6 },
             ],
           },
+          {
+            key: "experience",
+            label: "Experience",
+            type: "list",
+            required: false,
+            maxItems: 8,
+            itemFields: [
+              { key: "role", label: "Role", type: "text", required: true, maxLength: 80 },
+              { key: "company", label: "Company", type: "text", required: true, maxLength: 80 },
+              { key: "period", label: "Period", type: "text", required: false, maxLength: 40 },
+              { key: "blurb", label: "What you did", type: "textarea", required: false, maxLength: 280 },
+            ],
+          },
+          { key: "contact.email", label: "Contact email", type: "email", required: false },
           { key: "social.github", label: "GitHub URL", type: "url", required: false },
           { key: "social.linkedin", label: "LinkedIn URL", type: "url", required: false },
           { key: "social.x", label: "X URL", type: "url", required: false },
@@ -118,6 +139,39 @@ const templates: TemplateSeed[] = [
           location: "Bengaluru, India",
           availableForWork: true,
         },
+        skills: [
+          "TypeScript",
+          "React",
+          "Next.js",
+          "Node.js",
+          "PostgreSQL",
+          "Prisma",
+          "Tailwind CSS",
+          "Docker",
+          "AWS",
+          "Vitest",
+        ],
+        experience: [
+          {
+            role: "Senior Full-stack Engineer",
+            company: "Loop Finance",
+            period: "2023 — present",
+            blurb: "Lead the web platform team: cut page-load budgets by 40% and shipped the design system six squads now build on.",
+          },
+          {
+            role: "Full-stack Engineer",
+            company: "Kettle & Co",
+            period: "2021 — 2023",
+            blurb: "Built the storefront and headless CMS integration that carried the brand's DTC launch.",
+          },
+          {
+            role: "Software Engineer",
+            company: "Openmetrics",
+            period: "2019 — 2021",
+            blurb: "Shipped the alerting pipeline and dashboard UI for a self-hosted monitoring product.",
+          },
+        ],
+        contact: { email: "aarav@example.com" },
         projects: [
           {
             title: "Ledgerly",
@@ -161,7 +215,7 @@ const templates: TemplateSeed[] = [
       name: "Studio Agency",
       category: TemplateCategory.AGENCY,
       description:
-        "A conversion-focused site for creative and marketing studios: positioning hero, services, selected work, testimonials, stats and an enquiry block.",
+        "A conversion-focused site for creative and marketing studios: positioning hero, studio about, services, selected work, testimonials, stats and an enquiry block.",
       componentKey: "TemplateStudioAgencyV1",
       videoUrl: "https://cdn.mintlaunch.app/templates/studio-agency-v1/preview.mp4",
       thumbnailUrl: "/templates/studio-agency-v1/thumbnail.png",
@@ -172,6 +226,7 @@ const templates: TemplateSeed[] = [
         version: 1,
         fields: [
           { key: "studio.name", label: "Studio name", type: "text", required: true, maxLength: 60 },
+          { key: "studio.about", label: "About the studio", type: "textarea", required: false, maxLength: 600 },
           { key: "hero.headline", label: "Hero headline", type: "textarea", required: true, maxLength: 180 },
           { key: "hero.subheadline", label: "Hero subheadline", type: "textarea", required: true, maxLength: 320 },
           { key: "hero.ctaLabel", label: "Primary button label", type: "text", required: true, maxLength: 40 },
@@ -217,7 +272,12 @@ const templates: TemplateSeed[] = [
         ],
       },
       defaultData: {
-        studio: { name: "Northline Studio", founded: 2019 },
+        studio: {
+          name: "Northline Studio",
+          founded: 2019,
+          about:
+            "We are a six-person studio that works as one team from research to launch — strategists, designers and engineers in the same room. No account layers, no hand-offs to juniors: the people who pitch the work are the people who ship it. Every engagement ends with a system your team can run without us.",
+        },
         hero: {
           headline: "Brands that look as sharp as the work behind them.",
           subheadline: "Northline is a six-person studio building identity, websites and campaigns for ambitious teams.",
@@ -259,7 +319,7 @@ const templates: TemplateSeed[] = [
       name: "Local Clinic",
       category: TemplateCategory.LOCAL_BUSINESS,
       description:
-        "A trust-first site for clinics and local service businesses: services, opening hours, address with map, phone CTA and online appointment enquiry.",
+        "A trust-first site for clinics and local service businesses: services, patient reviews, opening hours, address with map, phone CTA and online appointment enquiry.",
       componentKey: "TemplateClinicLocalV1",
       videoUrl: null,
       thumbnailUrl: "/templates/clinic-local-v1/thumbnail.png",
@@ -296,6 +356,18 @@ const templates: TemplateSeed[] = [
             type: "hours",
             required: true,
           },
+          {
+            key: "testimonials",
+            label: "Patient reviews",
+            type: "list",
+            required: false,
+            maxItems: 6,
+            itemFields: [
+              { key: "quote", label: "Review", type: "textarea", required: true, maxLength: 400 },
+              { key: "author", label: "Author", type: "text", required: true, maxLength: 80 },
+              { key: "context", label: "Context", type: "text", required: false, maxLength: 80 },
+            ],
+          },
           { key: "hero.ctaLabel", label: "Primary button label", type: "text", required: true, maxLength: 40 },
           { key: "theme.accent", label: "Accent colour", type: "color", required: false, default: "#0d9488" },
         ],
@@ -331,6 +403,20 @@ const templates: TemplateSeed[] = [
           mapEmbedUrl: "https://maps.google.com/?q=Indiranagar+Bengaluru",
         },
         contact: { phone: "+91 98765 43210", email: "appointments@clearview.example" },
+        testimonials: [
+          {
+            quote:
+              "They explained every step and never pushed treatment I didn't need. My whole family goes here now.",
+            author: "Meera R.",
+            context: "Patient since 2021",
+          },
+          {
+            quote:
+              "Booked for tooth pain at 9am and was seen by noon the same day. Honest, written estimate up front.",
+            author: "Arjun K.",
+            context: "Emergency visit",
+          },
+        ],
         trust: [
           "Registered with the Dental Council of India",
           "Sterilisation protocol published on site",
@@ -350,7 +436,7 @@ const templates: TemplateSeed[] = [
       name: "SaaS Launch",
       category: TemplateCategory.SAAS,
       description:
-        "A launch page for software products: benefit-led hero, feature grid, pricing tiers, social proof, FAQ and a repeated signup CTA.",
+        "A launch page for software products: benefit-led hero, feature grid, pricing tiers, social proof, FAQ and a repeated signup CTA — wrapped in a sticky nav and footer.",
       componentKey: "TemplateSaaSLaunchV1",
       videoUrl: "https://cdn.mintlaunch.app/templates/saas-launch-v1/preview.mp4",
       thumbnailUrl: "/templates/saas-launch-v1/thumbnail.png",

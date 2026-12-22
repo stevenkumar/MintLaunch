@@ -1,8 +1,9 @@
 /**
  * TemplateStudioAgencyV1 — the AGENCY starter (docs/AGENTS.md §5).
  *
- * Dark and bold for creative studios: positioning hero, numbered services,
- * selected work rows, testimonials, stats and an enquiry block.
+ * Dark and bold for creative studios: sticky nav, positioning hero, studio
+ * about, stats strip, numbered services, selected work rows, testimonials,
+ * an enquiry block and a footer.
  */
 
 import type { ReactNode } from "react";
@@ -10,7 +11,7 @@ import { rec, recList, txt } from "./coerce";
 import type { TemplateUiProps } from "./types";
 
 interface AgencyData {
-  studio: { name: string; founded: string };
+  studio: { name: string; founded: string; about: string };
   hero: { headline: string; subheadline: string; ctaLabel: string; ctaHref: string };
   services: { title: string; blurb: string }[];
   work: { client: string; title: string; url: string; cover: string }[];
@@ -31,6 +32,7 @@ function toData(content: unknown): AgencyData {
     studio: {
       name: txt(studio.name, "Your studio"),
       founded: txt(studio.founded),
+      about: txt(studio.about),
     },
     hero: {
       headline: txt(hero.headline),
@@ -70,7 +72,25 @@ export function TemplateStudioAgencyV1({ content }: TemplateUiProps): ReactNode 
   const data = toData(content);
 
   return (
-    <article className="overflow-hidden rounded-xl bg-neutral-950 text-neutral-100 shadow-sm">
+    <article className="overflow-clip rounded-xl bg-neutral-950 text-neutral-100 shadow-sm">
+      {/* Sticky nav — the sections below are its anchor targets. */}
+      <nav className="sticky top-0 z-10 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-neutral-800 bg-neutral-950/90 px-6 py-3 backdrop-blur sm:px-10">
+        <span className="text-sm font-semibold text-neutral-50">{data.studio.name}</span>
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs font-medium text-neutral-400">
+          <a className="transition hover:text-neutral-100" href="#about">Studio</a>
+          <a className="transition hover:text-neutral-100" href="#services">Services</a>
+          <a className="transition hover:text-neutral-100" href="#work">Work</a>
+          <a className="transition hover:text-neutral-100" href="#testimonials">Testimonials</a>
+          <a
+            href="#enquiry"
+            className="rounded-lg px-3 py-1.5 text-white transition hover:opacity-90"
+            style={{ backgroundColor: data.accent }}
+          >
+            {data.hero.ctaLabel}
+          </a>
+        </div>
+      </nav>
+
       {/* Hero — positioning first. */}
       <header
         className="px-6 py-12 sm:px-10 sm:py-16"
@@ -100,6 +120,18 @@ export function TemplateStudioAgencyV1({ content }: TemplateUiProps): ReactNode 
       </header>
 
       <div className="space-y-10 px-6 py-10 sm:px-10">
+        {/* Studio about */}
+        {data.studio.about.length > 0 && (
+          <section id="about">
+            <h2 className="text-xs font-semibold uppercase tracking-widest text-neutral-500">
+              The studio
+            </h2>
+            <p className="mt-3 max-w-3xl text-sm leading-relaxed text-neutral-300">
+              {data.studio.about}
+            </p>
+          </section>
+        )}
+
         {/* Stats strip */}
         {data.stats.length > 0 && (
           <section className="grid grid-cols-2 gap-4 border-y border-neutral-800 py-6 sm:grid-cols-4">
@@ -116,7 +148,7 @@ export function TemplateStudioAgencyV1({ content }: TemplateUiProps): ReactNode 
 
         {/* Services — numbered rows */}
         {data.services.length > 0 && (
-          <section>
+          <section id="services">
             <h2 className="text-xs font-semibold uppercase tracking-widest text-neutral-500">
               Services
             </h2>
@@ -140,7 +172,7 @@ export function TemplateStudioAgencyV1({ content }: TemplateUiProps): ReactNode 
 
         {/* Selected work */}
         {data.work.length > 0 && (
-          <section>
+          <section id="work">
             <h2 className="text-xs font-semibold uppercase tracking-widest text-neutral-500">
               Selected work
             </h2>
@@ -198,7 +230,7 @@ export function TemplateStudioAgencyV1({ content }: TemplateUiProps): ReactNode 
 
         {/* Testimonials */}
         {data.testimonials.length > 0 && (
-          <section className="grid gap-4 sm:grid-cols-2">
+          <section id="testimonials" className="grid gap-4 sm:grid-cols-2">
             {data.testimonials.map((item, index) => (
               <figure key={index} className="rounded-xl border border-neutral-800 p-5">
                 <blockquote className="text-sm leading-relaxed text-neutral-200">
@@ -243,6 +275,23 @@ export function TemplateStudioAgencyV1({ content }: TemplateUiProps): ReactNode 
           </div>
         </section>
       </div>
+
+      {/* Footer */}
+      <footer className="border-t border-neutral-800 px-6 py-6 sm:px-10">
+        <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-neutral-500">
+          <span>
+            © {new Date().getFullYear()} {data.studio.name}
+          </span>
+          <span className="flex flex-wrap items-center gap-3">
+            {data.contact.email.length > 0 && (
+              <a href={`mailto:${data.contact.email}`} className="hover:text-neutral-300">
+                {data.contact.email}
+              </a>
+            )}
+            {data.contact.city.length > 0 && <span>{data.contact.city}</span>}
+          </span>
+        </div>
+      </footer>
     </article>
   );
 }

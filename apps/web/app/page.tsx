@@ -19,6 +19,7 @@ const WORKSPACE_CHECKS: readonly { label: string; detail: string }[] = [
   { label: "Site editor (Phase 5)", detail: "PATCH /sites/:id + fieldsSchema form + live preview" },
   { label: "Publish flow (Phase 6)", detail: "POST /sites/:id/publish · unpublish + slug claiming" },
   { label: "Media upload (Phase 7)", detail: "POST/GET/DELETE /api/v1/media + editor media picker" },
+  { label: "Template completeness (Phase 8)", detail: "sticky nav + footer + skills, experience, about, reviews" },
 ];
 
 const PENDING: readonly string[] = [
@@ -69,7 +70,7 @@ export default function HomePage(): ReactNode {
             Sign in
           </Link>
           <span className="rounded-full border border-neutral-300 px-3 py-1 font-mono text-xs text-neutral-600">
-            Phase 7
+            Phase 8
           </span>
         </div>
       </header>
@@ -82,11 +83,12 @@ export default function HomePage(): ReactNode {
           Global white-label website templates with instant previews.
         </p>
         <p className="mt-3 text-sm leading-relaxed text-neutral-500">
-          Phases 1–7 complete and gated: scaffold, auth, the template catalogue, instant previews
+          Phases 1–8 complete and gated: scaffold, auth, the template catalogue, instant previews
           with four full template designs, lead capture, the owner dashboard with its leads inbox,
           the schema-driven site editor with live preview, the publish flow that takes a site
-          from preview to a claimed public URL, and media upload with the editor&apos;s image
-          picker — all wired through the shared API envelope.
+          from preview to a claimed public URL, media upload with the editor&apos;s image picker,
+          and complete per-vertical template anatomy — sticky nav, footer and every mandatory
+          section — all wired through the shared API envelope.
         </p>
       </section>
 

@@ -1,8 +1,9 @@
 /**
  * TemplateClinicLocalV1 — the LOCAL_BUSINESS starter (docs/AGENTS.md §5).
  *
- * Trust-first for clinics and service businesses: reassurance hero, services
- * with clear prices, opening hours, address, trust points and a phone CTA.
+ * Trust-first for clinics and service businesses: sticky nav, reassurance
+ * hero, services with clear prices, patient reviews, opening hours, address,
+ * trust points, a phone CTA and a footer.
  */
 
 import type { ReactNode } from "react";
@@ -13,6 +14,7 @@ interface ClinicData {
   practice: { name: string; tagline: string; established: string };
   hero: { headline: string; subheadline: string; ctaLabel: string; ctaHref: string };
   services: { title: string; blurb: string; price: string }[];
+  testimonials: { quote: string; author: string; context: string }[];
   hours: { day: string; time: string }[];
   address: { line1: string; city: string; state: string; postcode: string; mapUrl: string };
   contact: { phone: string; email: string };
@@ -56,6 +58,11 @@ function toData(content: unknown): ClinicData {
       blurb: txt(item.blurb),
       price: txt(item.price),
     })),
+    testimonials: recList(root.testimonials).map((item) => ({
+      quote: txt(item.quote),
+      author: txt(item.author),
+      context: txt(item.context),
+    })),
     hours: HOUR_KEYS.map((entry) => ({ day: entry.label, time: txt(hours[entry.key], "—") })).filter(
       (entry) => entry.time !== "—",
     ),
@@ -82,7 +89,25 @@ export function TemplateClinicLocalV1({ content }: TemplateUiProps): ReactNode {
     .join(" · ");
 
   return (
-    <article className="overflow-hidden rounded-xl bg-white text-neutral-900 shadow-sm">
+    <article className="overflow-clip rounded-xl bg-white text-neutral-900 shadow-sm">
+      {/* Sticky nav — the sections below are its anchor targets. */}
+      <nav className="sticky top-0 z-10 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-neutral-100 bg-white/90 px-6 py-3 backdrop-blur sm:px-10">
+        <span className="text-sm font-semibold tracking-tight">{data.practice.name}</span>
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs font-medium text-neutral-500">
+          <a className="transition hover:text-neutral-950" href="#services">Services</a>
+          <a className="transition hover:text-neutral-950" href="#reviews">Reviews</a>
+          <a className="transition hover:text-neutral-950" href="#hours">Hours</a>
+          <a className="transition hover:text-neutral-950" href="#contact">Visit us</a>
+          <a
+            href={data.hero.ctaHref}
+            className="rounded-lg px-3 py-1.5 text-white transition hover:opacity-90"
+            style={{ backgroundColor: data.accent }}
+          >
+            {data.hero.ctaLabel}
+          </a>
+        </div>
+      </nav>
+
       {/* Hero — calm and reassuring. */}
       <header
         className="px-6 py-12 sm:px-10 sm:py-14"
@@ -136,7 +161,7 @@ export function TemplateClinicLocalV1({ content }: TemplateUiProps): ReactNode {
 
         {/* Services with prices */}
         {data.services.length > 0 && (
-          <section>
+          <section id="services">
             <h2 className="text-xs font-semibold uppercase tracking-widest text-neutral-400">
               Services
             </h2>
@@ -165,8 +190,30 @@ export function TemplateClinicLocalV1({ content }: TemplateUiProps): ReactNode {
           </section>
         )}
 
+        {/* Patient reviews */}
+        {data.testimonials.length > 0 && (
+          <section id="reviews">
+            <h2 className="text-xs font-semibold uppercase tracking-widest text-neutral-400">
+              Patient reviews
+            </h2>
+            <div className="mt-3 grid gap-3 sm:grid-cols-2">
+              {data.testimonials.map((item, index) => (
+                <figure key={index} className="rounded-xl border border-neutral-100 bg-neutral-50 p-4">
+                  <blockquote className="text-sm leading-relaxed text-neutral-700">
+                    “{item.quote}”
+                  </blockquote>
+                  <figcaption className="mt-2 text-xs text-neutral-500">
+                    <span className="font-medium text-neutral-800">{item.author}</span>
+                    {item.context.length > 0 ? ` — ${item.context}` : ""}
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+          </section>
+        )}
+
         {/* Hours + address */}
-        <section className="grid gap-6 sm:grid-cols-2">
+        <section id="hours" className="grid gap-6 sm:grid-cols-2">
           {data.hours.length > 0 && (
             <div>
               <h2 className="text-xs font-semibold uppercase tracking-widest text-neutral-400">
@@ -228,6 +275,26 @@ export function TemplateClinicLocalV1({ content }: TemplateUiProps): ReactNode {
           )}
         </section>
       </div>
+
+      {/* Footer */}
+      <footer className="border-t border-neutral-100 px-6 py-6 sm:px-10">
+        <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-neutral-500">
+          <span>
+            © {new Date().getFullYear()} {data.practice.name}
+          </span>
+          <span className="flex flex-wrap items-center gap-3">
+            {data.contact.phone.length > 0 && (
+              <a
+                href={`tel:${data.contact.phone.replace(/\s+/g, "")}`}
+                className="hover:text-neutral-900"
+              >
+                {data.contact.phone}
+              </a>
+            )}
+            {data.address.city.length > 0 && <span>{data.address.city}</span>}
+          </span>
+        </div>
+      </footer>
     </article>
   );
 }

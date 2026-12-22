@@ -1,9 +1,9 @@
 /**
  * TemplateSaaSLaunchV1 — the SAAS starter (docs/AGENTS.md §5).
  *
- * Conversion-focused dark page: benefit-led hero with a product screenshot
- * (styled mock window when none is set), feature grid, pricing tiers, social
- * proof, FAQ and a repeated signup CTA.
+ * Conversion-focused dark page: sticky nav, benefit-led hero with a product
+ * screenshot (styled mock window when none is set), feature grid, pricing
+ * tiers, social proof, FAQ, a repeated signup CTA and a footer.
  */
 
 import type { ReactNode } from "react";
@@ -84,7 +84,25 @@ export function TemplateSaaSLaunchV1({ content }: TemplateUiProps): ReactNode {
   const isExternal = /^https?:\/\//i.test(data.hero.ctaHref);
 
   return (
-    <article className="overflow-hidden rounded-xl bg-neutral-950 text-neutral-100 shadow-sm">
+    <article className="overflow-clip rounded-xl bg-neutral-950 text-neutral-100 shadow-sm">
+      {/* Sticky nav — the sections below are its anchor targets. */}
+      <nav className="sticky top-0 z-10 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-neutral-800 bg-neutral-950/90 px-6 py-3 backdrop-blur sm:px-10">
+        <span className="text-sm font-semibold text-neutral-50">{data.product.name}</span>
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs font-medium text-neutral-400">
+          <a className="transition hover:text-neutral-100" href="#features">Features</a>
+          <a className="transition hover:text-neutral-100" href="#pricing">Pricing</a>
+          <a className="transition hover:text-neutral-100" href="#faq">FAQ</a>
+          <a
+            href={data.hero.ctaHref}
+            {...(isExternal ? { target: "_blank", rel: "noreferrer" } : {})}
+            className="rounded-lg px-3 py-1.5 text-white transition hover:opacity-90"
+            style={{ backgroundColor: data.accent }}
+          >
+            {data.hero.ctaLabel}
+          </a>
+        </div>
+      </nav>
+
       {/* Hero + mock product window */}
       <header
         className="px-6 pt-12 pb-10 sm:px-10"
@@ -150,7 +168,7 @@ export function TemplateSaaSLaunchV1({ content }: TemplateUiProps): ReactNode {
       <div className="space-y-10 px-6 py-10 sm:px-10">
         {/* Features */}
         {data.features.length > 0 && (
-          <section>
+          <section id="features">
             <h2 className="text-xs font-semibold uppercase tracking-widest text-neutral-500">
               Why teams switch
             </h2>
@@ -244,7 +262,7 @@ export function TemplateSaaSLaunchV1({ content }: TemplateUiProps): ReactNode {
 
         {/* FAQ */}
         {data.faq.length > 0 && (
-          <section>
+          <section id="faq">
             <h2 className="text-xs font-semibold uppercase tracking-widest text-neutral-500">
               FAQ
             </h2>
@@ -279,6 +297,23 @@ export function TemplateSaaSLaunchV1({ content }: TemplateUiProps): ReactNode {
           </a>
         </section>
       </div>
+
+      {/* Footer */}
+      <footer className="border-t border-neutral-800 px-6 py-6 sm:px-10">
+        <div className="flex flex-wrap items-center justify-between gap-3 text-xs text-neutral-500">
+          <span>
+            © {new Date().getFullYear()} {data.product.name}
+          </span>
+          <span className="flex flex-wrap items-center gap-4">
+            <a className="transition hover:text-neutral-300" href="#features">Features</a>
+            <a className="transition hover:text-neutral-300" href="#pricing">Pricing</a>
+            <a className="transition hover:text-neutral-300" href="#faq">FAQ</a>
+            {data.product.tagline.length > 0 && (
+              <span className="text-neutral-600">{data.product.tagline}</span>
+            )}
+          </span>
+        </div>
+      </footer>
     </article>
   );
 }

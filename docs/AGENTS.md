@@ -19,7 +19,7 @@ Read this end to end **before** creating, editing or deleting any file.
 | What it is | A global **white-label website template** and **instant-preview** platform |
 | Shape | npm-workspaces monorepo |
 
-### Current phase: **Phase 7 — Media upload (complete, gated 2026-12-19)**
+### Current phase: **Phase 8 — Template completeness (complete, gated 2026-12-22)**
 
 No further phase is scheduled. Notifications remain explicitly out of scope
 until the user schedules them.
@@ -152,6 +152,26 @@ Phase 7 (media upload) is complete and its gate passed:
 "scaffold them helpfully". Empty `src/core/*` and `src/modules/*`
 directories exist to mark the boundary — they are not an invitation to fill
 them.
+
+Phase 8 (template completeness) is complete and its gate passed:
+
+1. Every template now ships the mandatory anatomy of a real site: a sticky
+   top nav with in-page anchor links (plus a CTA where the vertical has one)
+   and a footer with `© <year> <brand>` plus contact/secondary links.
+2. PORTFOLIO gained **Skills** (`tags`), **Experience** (list: role,
+   company, period, blurb) and a **Contact** section (email CTA + social
+   links); the old social-only footer was promoted into it.
+3. AGENCY gained a **The studio** about section (`studio.about`).
+4. LOCAL_BUSINESS gained **Patient reviews** (`testimonials` list: quote,
+   author, context).
+5. SAAS needed only nav + footer — hero, features, social proof, pricing,
+   FAQ and the repeated CTA were already complete.
+6. Seed `fieldsSchema` + `defaultData` extended (all new fields optional;
+   idempotent re-seed). The read-time deep-merge flows the new defaults to
+   existing sites, so no site migration is needed.
+7. Template `<article>` wrappers use `overflow-clip` instead of
+   `overflow-hidden` — a clipping ancestor would silently disable
+   `position: sticky` on the nav.
 
 ---
 
@@ -519,6 +539,25 @@ git status                 # must show NO .env staged (uploads/ is git-ignored)
 No Prisma migration is expected in Phase 7 — `MediaAsset` and its unique
 `key` index already exist in the Phase 1 migration; only routes, storage
 and views were added.
+
+### Phase 8 gate (template completeness)
+
+```powershell
+# same install/typecheck/lint/build steps as Phase 2A, then:
+Set-Location apps/api; npx prisma db seed; Set-Location ..\..    # idempotent, updates the 4 rows
+# GET /api/v1/templates/dev-portfolio-v1 -> fieldsSchema has skills/experience/contact.email
+# GET /api/v1/templates/studio-agency-v1 -> studio.about; clinic-local-v1 -> testimonials
+# GET /api/v1/sites/<existing slug>       -> merged content carries the new defaults
+# web (all four previews): sticky nav visible while scrolling, #anchor links
+#   scroll to their section, new sections render, footer shows © <year> <brand>
+# /editor/<slug>: new fields render (tags input, list add/remove, email);
+#   edit -> Save -> reload -> value persists (PATCH 200)
+git status                 # must show NO .env staged
+```
+
+No Prisma migration is expected in Phase 8 — only `Template.fieldsSchema`
+and `Template.defaultData` JSON changed (via the idempotent seed); no table,
+column or enum moved.
 
 ---
 
