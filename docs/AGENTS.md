@@ -19,7 +19,7 @@ Read this end to end **before** creating, editing or deleting any file.
 | What it is | A global **white-label website template** and **instant-preview** platform |
 | Shape | npm-workspaces monorepo |
 
-### Current phase: **Phase 8 — Template completeness (complete, gated 2026-12-22)**
+### Current phase: **Phase 9 — Template catalogue expansion (complete, gated 2026-12-22)**
 
 No further phase is scheduled. Notifications remain explicitly out of scope
 until the user schedules them.
@@ -259,14 +259,31 @@ Every HTTP response from `apps/api` is wrapped. No bare payloads, ever.
 
 These four are **locked**. Never add, rename, reorder or remove one.
 
-| Enum value | Template slug | Category |
+| Enum value | Category | Starter template slug |
 |---|---|---|
-| `PORTFOLIO` | `dev-portfolio-v1` | Developer / personal portfolio |
-| `AGENCY` | `studio-agency-v1` | Creative or marketing studio |
-| `LOCAL_BUSINESS` | `clinic-local-v1` | Local clinic / service business |
-| `SAAS` | `saas-launch-v1` | SaaS product launch page |
+| `PORTFOLIO` | Developer / personal portfolio | `dev-portfolio-v1` |
+| `AGENCY` | Creative or marketing studio | `studio-agency-v1` |
+| `LOCAL_BUSINESS` | Local clinic / service business | `clinic-local-v1` |
+| `SAAS` | SaaS product launch page | `saas-launch-v1` |
 
 A fifth vertical requires an explicit user decision — do not invent one.
+
+The lock is on the *verticals*, not on how many templates a vertical may
+ship. Since Phase 9 (explicit user decision, 2026-12-22) `PORTFOLIO` also
+ships six style variants, each with its own seed row and registry key:
+
+| Slug | `componentKey` | Look |
+|---|---|---|
+| `editorial-portfolio-v1` | `TemplateEditorialPortfolioV1` | cream + charcoal, serif editorial |
+| `minimal-portfolio-v1` | `TemplateMinimalPortfolioV1` | white + blush, gradient serif |
+| `pop-portfolio-v1` | `TemplatePopPortfolioV1` | near-black + yellow, candy cards |
+| `swiss-portfolio-v1` | `TemplateSwissPortfolioV1` | white + red, strict grid |
+| `conversion-portfolio-v1` | `TemplateConversionPortfolioV1` | navy + yellow, outcomes-first |
+| `creative-portfolio-v1` | `TemplateCreativePortfolioV1` | charcoal + teal, services + process |
+
+Adding any further template — in any vertical — is likewise an explicit
+user decision, and it must come with a seed row, a registry entry and a
+gate run (Phase 9 gate below is the pattern).
 
 ---
 
@@ -558,6 +575,53 @@ git status                 # must show NO .env staged
 No Prisma migration is expected in Phase 8 — only `Template.fieldsSchema`
 and `Template.defaultData` JSON changed (via the idempotent seed); no table,
 column or enum moved.
+
+Phase 9 (template catalogue expansion) is complete and its gate passed:
+
+1. The catalogue grew from 4 to 10 templates: the four Phase 3 starters
+   plus six `PORTFOLIO` style variants — Editorial, Minimal, Pop, Swiss,
+   Conversion and Creative — each a full-page design with its own palette,
+   typography and section order, keyed by its own `componentKey`.
+2. Six components in `apps/web/components/templates/` plus a shared
+   `portfolioVariant.ts` coercion helper (common content shape, project
+   colour tones). All registered in the static `TemplateOrFallback`
+   switch; an unknown key still falls back to `SitePreview`.
+3. Seed uses one shared `portfolioVariantFields()` vocabulary plus
+   per-template extras (`featuredFields`, `servicesField`,
+   `testimonialsField`, `processField`) so the schema-driven editor only
+   offers sections a template actually renders. Six new idempotent upsert
+   rows; no Prisma migration.
+4. Hero visuals are CSS scenes (gradient panels + glyph chips) — image
+   generation was unavailable in the environment; swapping in real assets
+   later needs no schema change.
+5. No change to the locked verticals, the API surface, the envelope or the
+   mandatory UI states.
+6. Gate run exposed a pre-existing bug in `site.fields.ts`: list `itemFields`
+   were validated against the wrong root (`getPath(item, "projects[0].tone")`
+   never resolves), so item-level rules were dead code. Fixed by resolving
+   item fields from the item itself while reporting the full `list[i].key`
+   path in envelope details — invalid `tone`/empty required item fields now
+   return 400 as the schema always promised.
+
+### Phase 9 gate (template catalogue expansion)
+
+```powershell
+# same install/typecheck/lint/build steps as Phase 2A, then:
+Set-Location apps/api; npx prisma db seed; Set-Location ..\..    # 10 rows, idempotent
+# GET /api/v1/templates -> data.total = 10; the six new slugs each return
+#   their componentKey with category PORTFOLIO
+# per-template fieldsSchema: editorial has featured+services, swiss has
+#   neither, creative has process+testimonials
+# POST /api/v1/sites per new slug -> GET site returns merged defaultData
+# PATCH with an invalid list item value (tone: "chartreuse") -> 400 with
+#   details path projects[0].tone; a valid full save -> 200
+# web: /templates renders 10 cards; each new /preview/<slug> renders its
+#   nav, sections and footer with no console errors (screenshots checked)
+git status                 # must show NO .env staged
+```
+
+No Prisma migration is expected in Phase 9 — six rows were added to
+`Template` through the idempotent seed; no table, column or enum moved.
 
 ---
 

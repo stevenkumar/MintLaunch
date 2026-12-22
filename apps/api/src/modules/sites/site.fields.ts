@@ -53,12 +53,19 @@ function getPath(root: unknown, path: string): { present: boolean; value: unknow
   return { present: true, value: current };
 }
 
-/** Validate one present value against one field definition. */
+/**
+ * Validate one present value against one field definition.
+ *
+ * `path` is resolved inside `root`; `detailPath` is what the envelope reports.
+ * They differ for list items: an item's fields resolve from the item object
+ * itself, while the reported path keeps the `list[i].key` prefix.
+ */
 function validateField(
   field: TemplateField,
   root: unknown,
   path: string,
   details: ApiErrorDetail[],
+  detailPath: string = path,
 ): void {
   const { present, value } = getPath(root, path);
   if (!present) {
@@ -69,7 +76,7 @@ function validateField(
   const type = field.type ?? "text";
   const required = field.required === true;
   const push = (message: string): void => {
-    details.push({ path, message });
+    details.push({ path: detailPath, message });
   };
 
   if (type === "list") {
@@ -89,7 +96,13 @@ function validateField(
         return;
       }
       for (const itemField of itemFields) {
-        validateField(itemField, item, `${path}[${index}].${itemField.key}`, details);
+        validateField(
+          itemField,
+          item,
+          itemField.key,
+          details,
+          `${detailPath}[${index}].${itemField.key}`,
+        );
       }
     });
     return;
