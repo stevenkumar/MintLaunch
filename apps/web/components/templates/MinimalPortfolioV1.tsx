@@ -7,6 +7,8 @@
  */
 
 import type { ReactNode } from "react";
+import { ImageSlotMark } from "../ImagePlaceholder";
+import { MinimalHeroScene } from "./heroScenes";
 import { SOCIAL_LABELS, projectTone, toVariantData } from "./portfolioVariant";
 import type { TemplateUiProps } from "./types";
 
@@ -15,10 +17,10 @@ export function TemplateMinimalPortfolioV1({ content }: TemplateUiProps): ReactN
   const hasFeatured = data.featured.title.length > 0;
 
   return (
-    <article className="overflow-clip rounded-xl bg-white text-neutral-900 shadow-sm">
+    <article className="font-editorial overflow-clip rounded-xl bg-white text-neutral-900 shadow-sm">
       {/* Sticky nav */}
       <nav className="sticky top-0 z-10 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-rose-100 bg-white/90 px-6 py-3 backdrop-blur sm:px-10">
-        <span className="font-serif text-base font-bold tracking-tight text-rose-950">
+        <span className="font-editorial text-base font-bold tracking-tight text-rose-950">
           {data.hero.name}
         </span>
         <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs font-medium text-neutral-500">
@@ -41,7 +43,7 @@ export function TemplateMinimalPortfolioV1({ content }: TemplateUiProps): ReactN
           <p className="font-mono text-xs uppercase tracking-widest text-rose-400">
             {data.hero.role}
           </p>
-          <h1 className="mt-3 bg-gradient-to-r from-rose-500 via-pink-400 to-violet-500 bg-clip-text font-serif text-4xl font-bold leading-tight tracking-tight text-transparent sm:text-5xl">
+          <h1 className="mt-3 bg-gradient-to-r from-rose-500 via-pink-400 to-violet-500 bg-clip-text font-editorial text-4xl font-bold leading-tight tracking-tight text-transparent sm:text-6xl">
             Hey, I&apos;m {data.hero.name}
           </h1>
           {data.hero.headline.length > 0 && (
@@ -67,22 +69,10 @@ export function TemplateMinimalPortfolioV1({ content }: TemplateUiProps): ReactN
           </div>
         </div>
 
-        {/* Illustrated panel (CSS scene — swap for an asset later) */}
-        <div className="relative min-h-56 overflow-hidden rounded-3xl bg-gradient-to-br from-rose-100 via-pink-50 to-violet-100 sm:min-h-72">
-          <div className="absolute left-6 top-8 h-24 w-24 rounded-full bg-rose-300/70" />
-          <div className="absolute right-8 top-6 h-14 w-14 rounded-2xl bg-white shadow-sm" />
-          <div className="absolute bottom-6 left-1/3 h-28 w-36 rounded-xl border border-white bg-white/80 p-3 shadow-sm">
-            <div className="h-2.5 w-3/4 rounded bg-rose-300" />
-            <div className="mt-2 h-2 w-full rounded bg-neutral-200" />
-            <div className="mt-1.5 h-2 w-5/6 rounded bg-neutral-200" />
-            <div className="mt-3 h-6 w-16 rounded-full bg-rose-400" />
-          </div>
-          <div className="absolute bottom-10 right-8 grid grid-cols-2 gap-2">
-            <span className="h-8 w-8 rounded-lg bg-violet-300" />
-            <span className="h-8 w-8 rounded-lg bg-pink-300" />
-            <span className="h-8 w-8 rounded-lg bg-rose-200" />
-            <span className="h-8 w-8 rounded-lg bg-white shadow-sm" />
-          </div>
+        {/* Clay hero scene (swap for a raster asset later if desired) */}
+        <div className="relative min-h-56 overflow-hidden rounded-3xl sm:min-h-72">
+          <MinimalHeroScene />
+          <ImageSlotMark label="Hero image" accent="#db2777" />
         </div>
       </header>
 
@@ -90,7 +80,7 @@ export function TemplateMinimalPortfolioV1({ content }: TemplateUiProps): ReactN
         {/* About */}
         {data.about.bio.length > 0 && (
           <section id="about" className="mx-auto max-w-3xl text-center">
-            <h2 className="font-serif text-2xl font-bold tracking-tight text-rose-950">About me</h2>
+            <h2 className="font-editorial text-2xl font-bold tracking-tight text-rose-950">About me</h2>
             <p className="mt-3 text-sm leading-relaxed text-neutral-600">{data.about.bio}</p>
             {data.about.location.length > 0 && (
               <p className="mt-2 text-xs font-medium uppercase tracking-wide text-neutral-400">
@@ -108,7 +98,7 @@ export function TemplateMinimalPortfolioV1({ content }: TemplateUiProps): ReactN
                 <p className="font-mono text-[11px] uppercase tracking-widest text-rose-400">
                   Featured case study
                 </p>
-                <h3 className="mt-2 font-serif text-2xl font-bold tracking-tight">
+                <h3 className="mt-2 font-editorial text-2xl font-bold tracking-tight">
                   {data.featured.title}
                 </h3>
                 <p className="mt-2 text-sm leading-relaxed text-neutral-600">
@@ -150,6 +140,7 @@ export function TemplateMinimalPortfolioV1({ content }: TemplateUiProps): ReactN
                     <span className="h-10 rounded-lg bg-rose-100" />
                   </div>
                 </div>
+                <ImageSlotMark label="Featured image" accent="#db2777" />
               </div>
             </div>
           </section>
@@ -158,14 +149,14 @@ export function TemplateMinimalPortfolioV1({ content }: TemplateUiProps): ReactN
         {/* Experience */}
         {data.experience.length > 0 && (
           <section id="experience">
-            <h2 className="font-serif text-2xl font-bold tracking-tight text-rose-950">
+            <h2 className="font-editorial text-2xl font-bold tracking-tight text-rose-950">
               Experience
             </h2>
             <ul className="mt-4 divide-y divide-rose-100">
               {data.experience.map((entry, index) => (
                 <li key={index} className="flex gap-4 py-4">
                   <span
-                    className="grid h-10 w-10 shrink-0 place-items-center rounded-xl font-serif text-sm font-bold text-white"
+                    className="grid h-10 w-10 shrink-0 place-items-center rounded-xl font-editorial text-sm font-bold text-white"
                     style={{ backgroundColor: index % 2 === 0 ? data.accent : "#db2777" }}
                   >
                     {entry.company.slice(0, 1).toUpperCase()}
@@ -191,7 +182,7 @@ export function TemplateMinimalPortfolioV1({ content }: TemplateUiProps): ReactN
         {/* Services */}
         {data.services.length > 0 && (
           <section id="services">
-            <h2 className="font-serif text-2xl font-bold tracking-tight text-rose-950">
+            <h2 className="font-editorial text-2xl font-bold tracking-tight text-rose-950">
               Services I offer
             </h2>
             <div className="mt-4 grid gap-4 sm:grid-cols-3">
@@ -214,14 +205,14 @@ export function TemplateMinimalPortfolioV1({ content }: TemplateUiProps): ReactN
         {/* Testimonials */}
         {data.testimonials.length > 0 && (
           <section id="testimonials">
-            <h2 className="font-serif text-2xl font-bold tracking-tight text-rose-950">
+            <h2 className="font-editorial text-2xl font-bold tracking-tight text-rose-950">
               Kind words
             </h2>
             <div className="mt-4 grid gap-4 sm:grid-cols-2">
               {data.testimonials.map((item, index) => (
                 <figure key={index} className="rounded-3xl bg-rose-50 p-5">
                   <blockquote className="text-sm leading-relaxed text-neutral-700">
-                    <span className="mr-1 font-serif text-xl font-bold text-rose-300">“</span>
+                    <span className="mr-1 font-editorial text-xl font-bold text-rose-300">“</span>
                     {item.quote}
                   </blockquote>
                   <figcaption className="mt-3 text-xs text-neutral-500">
@@ -237,7 +228,7 @@ export function TemplateMinimalPortfolioV1({ content }: TemplateUiProps): ReactN
         {/* Projects */}
         {data.projects.length > 0 && (
           <section id="projects">
-            <h2 className="font-serif text-2xl font-bold tracking-tight text-rose-950">
+            <h2 className="font-editorial text-2xl font-bold tracking-tight text-rose-950">
               Selected projects
             </h2>
             <div className="mt-4 grid gap-4 sm:grid-cols-2">
@@ -278,7 +269,7 @@ export function TemplateMinimalPortfolioV1({ content }: TemplateUiProps): ReactN
         {/* Skills */}
         {data.skills.length > 0 && (
           <section id="skills">
-            <h2 className="font-serif text-2xl font-bold tracking-tight text-rose-950">
+            <h2 className="font-editorial text-2xl font-bold tracking-tight text-rose-950">
               Skills &amp; tools
             </h2>
             <ul className="mt-3 flex flex-wrap gap-2">

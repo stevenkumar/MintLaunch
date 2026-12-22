@@ -1,6 +1,17 @@
 @import "tailwindcss";
 
 /*
+ * Template display faces (Phase 9.1). The --font-* variables are emitted by
+ * next/font/google on <body>; each template root opts in with one of these
+ * utilities so the catalogue keeps its per-template typography.
+ */
+@theme {
+  --font-editorial: var(--font-fraunces), Georgia, "Times New Roman", serif;
+  --font-swiss: var(--font-archivo), "Helvetica Neue", Arial, sans-serif;
+  --font-grotesk: var(--font-space-grotesk), "Trebuchet MS", sans-serif;
+}
+
+/*
  * Phase 1 ships a static placeholder with no data fetching, so the four
  * mandatory UI states (Loading / Empty / Error / Offline-Retry) defined in
  * docs/AGENTS.md §6 are not exercised yet. The first view that fetches

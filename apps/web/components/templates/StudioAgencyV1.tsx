@@ -7,6 +7,7 @@
  */
 
 import type { ReactNode } from "react";
+import { ImagePlaceholder } from "../ImagePlaceholder";
 import { rec, recList, txt } from "./coerce";
 import type { TemplateUiProps } from "./types";
 
@@ -190,12 +191,12 @@ export function TemplateStudioAgencyV1({ content }: TemplateUiProps): ReactNode 
                         className="block h-24 w-full rounded-lg object-cover"
                       />
                     ) : (
-                      <span
-                        className="block h-24 rounded-lg"
-                        style={{
-                          background: `linear-gradient(120deg, ${data.accent}33, ${data.accent}0d)`,
-                        }}
-                        aria-hidden="true"
+                      <ImagePlaceholder
+                        label="Cover image goes here"
+                        hint="work[].cover"
+                        accent={data.accent}
+                        compact
+                        className="h-24 w-full"
                       />
                     )}
                     <span className="mt-3 block font-mono text-[10px] uppercase tracking-widest text-neutral-500">

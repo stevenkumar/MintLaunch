@@ -12,6 +12,7 @@ import {
 } from "@mintlaunch/shared";
 import { apiRequest } from "@/lib/api";
 import { useOnline } from "@/lib/useOnline";
+import { ImagePlaceholder } from "@/components/ImagePlaceholder";
 
 type Phase = "loading" | "ready" | "error";
 
@@ -272,13 +273,18 @@ export default function TemplatesPage(): ReactNode {
                 key={template.id}
                 className="flex flex-col overflow-hidden rounded-xl border border-neutral-200 bg-white shadow-sm transition hover:shadow-md"
               >
-                {/* Placeholder visual — real thumbnails ship with the template UIs. */}
+                {/* Thumbnail slot — highlighted so it is obvious where the
+                    template preview image goes (Phase 9.1). */}
                 <div
-                  className={`flex h-32 items-center justify-center bg-gradient-to-br ${CATEGORY_SURFACE[template.category]}`}
+                  className={`flex h-32 items-center justify-center bg-gradient-to-br ${CATEGORY_SURFACE[template.category]} p-3`}
                 >
-                  <span className="font-mono text-[11px] uppercase tracking-widest text-neutral-500">
-                    {TEMPLATE_CATEGORY_LABELS[template.category]}
-                  </span>
+                  <ImagePlaceholder
+                    label="Thumbnail goes here"
+                    hint={TEMPLATE_CATEGORY_LABELS[template.category]}
+                    accent="#6b6b76"
+                    compact
+                    className="h-full w-full"
+                  />
                 </div>
 
                 <div className="flex flex-1 flex-col p-4">

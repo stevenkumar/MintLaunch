@@ -8,6 +8,8 @@
  */
 
 import type { ReactNode } from "react";
+import { ImageSlotMark } from "../ImagePlaceholder";
+import { ConversionHeroScene } from "./heroScenes";
 import { SOCIAL_LABELS, projectTone, toVariantData } from "./portfolioVariant";
 import type { TemplateUiProps } from "./types";
 
@@ -16,7 +18,7 @@ export function TemplateConversionPortfolioV1({ content }: TemplateUiProps): Rea
   const hasFeatured = data.featured.title.length > 0;
 
   return (
-    <article className="overflow-clip rounded-xl bg-slate-950 text-slate-100 shadow-sm">
+    <article className="font-grotesk overflow-clip rounded-xl bg-slate-950 text-slate-100 shadow-sm">
       {/* Sticky nav */}
       <nav className="sticky top-0 z-10 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-slate-800 bg-slate-950/90 px-6 py-3 backdrop-blur sm:px-10">
         <span className="text-sm font-extrabold tracking-tight text-white">
@@ -42,7 +44,7 @@ export function TemplateConversionPortfolioV1({ content }: TemplateUiProps): Rea
           <p className="font-mono text-xs uppercase tracking-widest text-amber-300">
             {data.hero.role}
           </p>
-          <h1 className="mt-3 text-4xl font-black leading-tight tracking-tight text-white sm:text-5xl">
+          <h1 className="mt-3 text-4xl font-black leading-tight tracking-tight text-white sm:text-6xl">
             Hi, I&apos;m {data.hero.name}
           </h1>
           {data.hero.headline.length > 0 && (
@@ -66,25 +68,10 @@ export function TemplateConversionPortfolioV1({ content }: TemplateUiProps): Rea
           </div>
         </div>
 
-        {/* Illustrated panel (CSS scene — swap for an asset later) */}
-        <div className="relative min-h-56 overflow-hidden rounded-3xl bg-amber-300 sm:min-h-72">
-          <div className="absolute -right-8 -top-8 h-36 w-36 rounded-full bg-amber-400" />
-          <div className="absolute bottom-6 left-6 h-32 w-40 rounded-2xl bg-slate-950 p-3 shadow-xl">
-            <div className="flex items-end gap-1.5 h-14">
-              <span className="w-3 rounded-t bg-amber-300" style={{ height: "40%" }} />
-              <span className="w-3 rounded-t bg-amber-300" style={{ height: "65%" }} />
-              <span className="w-3 rounded-t bg-amber-300" style={{ height: "85%" }} />
-              <span className="w-3 rounded-t bg-white/70" style={{ height: "100%" }} />
-            </div>
-            <div className="mt-2.5 h-2 w-3/4 rounded bg-slate-700" />
-          </div>
-          <div className="absolute right-6 top-8 rounded-xl border border-slate-900/10 bg-white px-3 py-2 shadow-lg">
-            <p className="text-[10px] font-bold uppercase tracking-wide text-slate-400">Conv. rate</p>
-            <p className="text-lg font-black text-slate-950">+38%</p>
-          </div>
-          <span className="absolute right-10 bottom-12 rounded-lg bg-slate-950 px-3 py-2 font-mono text-xs font-bold text-amber-300 shadow">
-            {"</>"}
-          </span>
+        {/* Clay hero scene (swap for a raster asset later if desired) */}
+        <div className="relative min-h-56 overflow-hidden rounded-3xl sm:min-h-72">
+          <ConversionHeroScene />
+          <ImageSlotMark label="Hero image" accent="#f59e0b" dark />
         </div>
       </header>
 
@@ -104,6 +91,7 @@ export function TemplateConversionPortfolioV1({ content }: TemplateUiProps): Rea
                   <div className="mt-2 h-2 w-full rounded bg-slate-800" />
                   <div className="mt-1.5 h-2 w-4/5 rounded bg-slate-800" />
                 </div>
+                <ImageSlotMark label="Featured image" accent="#b45309" />
               </div>
               <div className="p-6 sm:p-8">
                 <p className="font-mono text-[11px] uppercase tracking-widest text-amber-300">

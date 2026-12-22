@@ -8,6 +8,8 @@
  */
 
 import type { ReactNode } from "react";
+import { ImageSlotMark } from "../ImagePlaceholder";
+import { PopHeroScene } from "./heroScenes";
 import { SOCIAL_LABELS, projectTone, toVariantData } from "./portfolioVariant";
 import type { TemplateUiProps } from "./types";
 
@@ -16,7 +18,7 @@ export function TemplatePopPortfolioV1({ content }: TemplateUiProps): ReactNode 
   const hasFeatured = data.featured.title.length > 0;
 
   return (
-    <article className="overflow-clip rounded-xl bg-[#0d0d0d] text-neutral-100 shadow-sm">
+    <article className="font-grotesk overflow-clip rounded-xl bg-[#0d0d0d] text-neutral-100 shadow-sm">
       {/* Sticky nav */}
       <nav className="sticky top-0 z-10 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-neutral-800 bg-[#0d0d0d]/90 px-6 py-3 backdrop-blur sm:px-10">
         <span className="text-base font-extrabold tracking-tight text-amber-300">
@@ -41,11 +43,11 @@ export function TemplatePopPortfolioV1({ content }: TemplateUiProps): ReactNode 
           <p className="font-mono text-xs uppercase tracking-widest text-neutral-500">
             {data.hero.role}
           </p>
-          <h1 className="mt-3 text-4xl font-extrabold leading-tight tracking-tight text-white sm:text-5xl">
+          <h1 className="mt-3 text-4xl font-extrabold leading-tight tracking-tight text-white sm:text-6xl">
             Hi, I&apos;m {data.hero.name}
           </h1>
           {data.hero.headline.length > 0 && (
-            <p className="mt-2 max-w-xl font-serif text-2xl italic leading-snug text-amber-300 sm:text-3xl">
+            <p className="mt-2 max-w-xl font-grotesk text-2xl italic leading-snug text-amber-300 sm:text-3xl">
               {data.hero.headline}
             </p>
           )}
@@ -65,23 +67,10 @@ export function TemplatePopPortfolioV1({ content }: TemplateUiProps): ReactNode 
           </div>
         </div>
 
-        {/* Illustrated panel (CSS scene — swap for an asset later) */}
-        <div className="relative min-h-56 overflow-hidden rounded-3xl bg-amber-300 sm:min-h-72">
-          <div className="absolute -bottom-8 -left-6 h-40 w-40 rounded-full bg-amber-400" />
-          <div className="absolute right-6 top-8 h-28 w-24 rounded-2xl bg-neutral-950 shadow-lg">
-            <div className="mx-auto mt-4 h-10 w-10 rounded-full bg-amber-300" />
-            <div className="mx-auto mt-3 h-2.5 w-16 rounded bg-neutral-700" />
-            <div className="mx-auto mt-2 h-2.5 w-12 rounded bg-neutral-800" />
-          </div>
-          <span className="absolute left-8 top-10 rounded-xl bg-neutral-950 px-3 py-2 font-mono text-xs font-bold text-amber-300">
-            {"</>"}
-          </span>
-          <span className="absolute bottom-12 right-10 rounded-xl bg-white px-3 py-2 font-mono text-xs font-bold text-neutral-950 shadow">
-            {"{ }"}
-          </span>
-          <span className="absolute bottom-6 left-1/2 rounded-full bg-neutral-950 px-3 py-1.5 text-[11px] font-bold text-white">
-            ship it
-          </span>
+        {/* Clay hero scene (swap for a raster asset later if desired) */}
+        <div className="relative min-h-56 overflow-hidden rounded-3xl sm:min-h-72">
+          <PopHeroScene />
+          <ImageSlotMark label="Hero image" accent="#facc15" dark />
         </div>
       </header>
 
@@ -101,6 +90,7 @@ export function TemplatePopPortfolioV1({ content }: TemplateUiProps): ReactNode 
                   <div className="mt-2 h-2 w-full rounded bg-neutral-800" />
                   <div className="mt-1.5 h-2 w-4/5 rounded bg-neutral-800" />
                 </div>
+                <ImageSlotMark label="Featured image" accent="#b45309" />
               </div>
               <div className="p-6 sm:p-8">
                 <p className="font-mono text-[11px] uppercase tracking-widest text-amber-300">
@@ -264,7 +254,7 @@ export function TemplatePopPortfolioV1({ content }: TemplateUiProps): ReactNode 
 
         {/* CTA footer */}
         <footer id="contact" className="rounded-3xl border border-neutral-800 bg-neutral-900 p-6 sm:p-10">
-          <h2 className="max-w-lg font-serif text-3xl font-bold italic leading-snug tracking-tight text-amber-300">
+          <h2 className="max-w-lg font-grotesk text-3xl font-bold italic leading-snug tracking-tight text-amber-300">
             Let&apos;s Work Together
           </h2>
           <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-neutral-300">

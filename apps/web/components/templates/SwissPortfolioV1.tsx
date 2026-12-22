@@ -7,6 +7,8 @@
  */
 
 import type { ReactNode } from "react";
+import { ImageSlotMark } from "../ImagePlaceholder";
+import { SwissHeroScene } from "./heroScenes";
 import { SOCIAL_LABELS, projectTone, toVariantData } from "./portfolioVariant";
 import type { TemplateUiProps } from "./types";
 
@@ -14,7 +16,7 @@ export function TemplateSwissPortfolioV1({ content }: TemplateUiProps): ReactNod
   const data = toVariantData(content, { defaultTone: "dark" });
 
   return (
-    <article className="overflow-clip rounded-xl bg-white text-neutral-950 shadow-sm">
+    <article className="font-swiss overflow-clip rounded-xl bg-white text-neutral-950 shadow-sm">
       {/* Sticky nav */}
       <nav className="sticky top-0 z-10 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-neutral-200 bg-white/90 px-6 py-3 backdrop-blur sm:px-10">
         <span className="text-sm font-extrabold uppercase tracking-tight">
@@ -59,23 +61,10 @@ export function TemplateSwissPortfolioV1({ content }: TemplateUiProps): ReactNod
           </a>
         </div>
 
-        {/* Illustrated panel (CSS scene — swap for an asset later) */}
-        <div className="relative min-h-56 overflow-hidden rounded-3xl bg-sky-100 sm:min-h-72">
-          <div className="absolute -bottom-10 left-8 h-44 w-44 rounded-full bg-amber-300" />
-          <div className="absolute right-8 top-8 h-32 w-28 rounded-2xl bg-white shadow-sm">
-            <div className="mx-auto mt-5 h-12 w-12 rounded-full bg-sky-200" />
-            <div className="mx-auto mt-3 h-2.5 w-16 rounded-full bg-neutral-900" />
-            <div className="mx-auto mt-2 h-2.5 w-10 rounded-full bg-neutral-300" />
-          </div>
-          <span
-            className="absolute right-12 bottom-10 rounded-lg px-3 py-2 font-mono text-xs font-bold text-white"
-            style={{ backgroundColor: data.accent }}
-          >
-            {"</>"}
-          </span>
-          <span className="absolute left-10 top-10 rounded-lg bg-white px-3 py-2 font-mono text-xs font-bold text-neutral-900 shadow-sm">
-            {"{ }"}
-          </span>
+        {/* Clay hero scene (swap for a raster asset later if desired) */}
+        <div className="relative min-h-56 overflow-hidden rounded-3xl sm:min-h-72">
+          <SwissHeroScene />
+          <ImageSlotMark label="Hero image" accent="#dc2626" />
         </div>
       </header>
 

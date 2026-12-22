@@ -7,6 +7,8 @@
  */
 
 import type { ReactNode } from "react";
+import { ImageSlotMark } from "../ImagePlaceholder";
+import { EditorialHeroScene } from "./heroScenes";
 import { SOCIAL_LABELS, projectTone, toVariantData } from "./portfolioVariant";
 import type { TemplateUiProps } from "./types";
 
@@ -15,10 +17,10 @@ export function TemplateEditorialPortfolioV1({ content }: TemplateUiProps): Reac
   const hasFeatured = data.featured.title.length > 0;
 
   return (
-    <article className="overflow-clip rounded-xl bg-[#f7f3ea] text-stone-900 shadow-sm">
+    <article className="font-editorial overflow-clip rounded-xl bg-[#f7f3ea] text-stone-900 shadow-sm">
       {/* Sticky nav */}
       <nav className="sticky top-0 z-10 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-stone-900/10 bg-[#f7f3ea]/90 px-6 py-3 backdrop-blur sm:px-10">
-        <span className="font-serif text-base font-bold tracking-tight">
+        <span className="font-editorial text-base font-bold tracking-tight">
           {data.hero.name}.
         </span>
         <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs font-medium text-stone-600">
@@ -40,11 +42,11 @@ export function TemplateEditorialPortfolioV1({ content }: TemplateUiProps): Reac
           <p className="font-mono text-xs uppercase tracking-widest text-stone-500">
             {data.hero.role}
           </p>
-          <h1 className="mt-3 font-serif text-4xl font-bold leading-tight tracking-tight sm:text-5xl">
+          <h1 className="mt-3 font-editorial text-4xl font-bold leading-tight tracking-tight sm:text-6xl">
             Hey, I&apos;m {data.hero.name}
           </h1>
           {data.hero.headline.length > 0 && (
-            <p className="mt-3 max-w-xl font-serif text-xl italic leading-snug text-stone-600 sm:text-2xl">
+            <p className="mt-3 max-w-xl font-editorial text-xl italic leading-snug text-stone-600 sm:text-2xl">
               <span className="decoration-amber-300 decoration-[6px] underline-offset-4 [text-decoration-style:wavy] underline">
                 {data.hero.headline}
               </span>
@@ -66,24 +68,10 @@ export function TemplateEditorialPortfolioV1({ content }: TemplateUiProps): Reac
           </div>
         </div>
 
-        {/* Illustrated panel (CSS scene — swap for an asset later) */}
-        <div className="relative min-h-56 overflow-hidden rounded-2xl bg-stone-900 p-6 sm:min-h-72">
-          <div className="absolute -right-10 -top-10 h-44 w-44 rounded-full bg-amber-300/25 blur-2xl" />
-          <div className="absolute bottom-4 left-4 h-24 w-40 rounded-lg border border-stone-700 bg-stone-800">
-            <div className="h-3 w-full rounded-t-lg bg-stone-700" />
-            <div className="mt-3 ml-3 h-2 w-20 rounded bg-amber-300/70" />
-            <div className="mt-2 ml-3 h-2 w-14 rounded bg-stone-600" />
-            <div className="mt-2 ml-3 h-2 w-24 rounded bg-stone-600" />
-          </div>
-          <span className="absolute right-8 top-10 rounded-lg border border-stone-700 bg-stone-800 px-3 py-2 font-mono text-xs text-amber-300">
-            {"</>"}
-          </span>
-          <span className="absolute right-24 top-28 rounded-lg border border-stone-700 bg-stone-800 px-3 py-2 font-mono text-xs text-stone-300">
-            {"{ }"}
-          </span>
-          <span className="absolute bottom-12 right-10 rounded-lg border border-stone-700 bg-stone-800 px-3 py-2 font-mono text-xs text-teal-300">
-            {"//"}
-          </span>
+        {/* Clay hero scene (swap for a raster asset later if desired) */}
+        <div className="relative min-h-56 overflow-hidden rounded-2xl bg-stone-900 sm:min-h-72">
+          <EditorialHeroScene />
+          <ImageSlotMark label="Hero image" accent="#f59e0b" dark />
         </div>
       </header>
 
@@ -91,7 +79,7 @@ export function TemplateEditorialPortfolioV1({ content }: TemplateUiProps): Reac
         {/* About */}
         {data.about.bio.length > 0 && (
           <section id="about" className="max-w-3xl">
-            <h2 className="font-serif text-2xl font-bold tracking-tight">A little about me</h2>
+            <h2 className="font-editorial text-2xl font-bold tracking-tight">A little about me</h2>
             <p className="mt-3 text-sm leading-relaxed text-stone-600">{data.about.bio}</p>
             {data.about.location.length > 0 && (
               <p className="mt-2 text-xs font-medium uppercase tracking-wide text-stone-400">
@@ -119,12 +107,13 @@ export function TemplateEditorialPortfolioV1({ content }: TemplateUiProps): Reac
                   <span className="h-12 rounded bg-stone-800" />
                   <span className="h-12 rounded bg-stone-800" />
                 </div>
+                <ImageSlotMark label="Featured image" accent="#f59e0b" dark />
               </div>
               <div className="p-6 sm:p-8">
                 <p className="font-mono text-[11px] uppercase tracking-widest text-stone-400">
                   Featured project
                 </p>
-                <h3 className="mt-2 font-serif text-2xl font-bold tracking-tight">
+                <h3 className="mt-2 font-editorial text-2xl font-bold tracking-tight">
                   {data.featured.title}
                 </h3>
                 <p className="mt-2 text-sm leading-relaxed text-stone-600">
@@ -157,7 +146,7 @@ export function TemplateEditorialPortfolioV1({ content }: TemplateUiProps): Reac
         {/* Experience */}
         {data.experience.length > 0 && (
           <section id="experience" className="rounded-2xl bg-stone-900 p-6 text-stone-100 sm:p-8">
-            <h2 className="font-serif text-2xl font-bold tracking-tight text-stone-50">
+            <h2 className="font-editorial text-2xl font-bold tracking-tight text-stone-50">
               Experience
             </h2>
             <ul className="mt-4 divide-y divide-stone-800">
@@ -184,7 +173,7 @@ export function TemplateEditorialPortfolioV1({ content }: TemplateUiProps): Reac
         {/* Skills grid */}
         {data.skills.length > 0 && (
           <section id="skills">
-            <h2 className="font-serif text-2xl font-bold tracking-tight">Skills &amp; tools</h2>
+            <h2 className="font-editorial text-2xl font-bold tracking-tight">Skills &amp; tools</h2>
             <ul className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
               {data.skills.map((skill, index) => (
                 <li
@@ -207,14 +196,14 @@ export function TemplateEditorialPortfolioV1({ content }: TemplateUiProps): Reac
         {/* Services */}
         {data.services.length > 0 && (
           <section id="services">
-            <h2 className="font-serif text-2xl font-bold tracking-tight">Services</h2>
+            <h2 className="font-editorial text-2xl font-bold tracking-tight">Services</h2>
             <div className="mt-4 grid gap-4 sm:grid-cols-2">
               {data.services.map((service, index) => (
                 <div key={index} className="rounded-2xl border border-stone-900/10 bg-white p-6">
                   <span className="font-mono text-xs text-stone-400">
                     {String(index + 1).padStart(2, "0")}
                   </span>
-                  <h3 className="mt-2 font-serif text-lg font-bold tracking-tight">
+                  <h3 className="mt-2 font-editorial text-lg font-bold tracking-tight">
                     {service.title}
                   </h3>
                   <p className="mt-1.5 text-xs leading-relaxed text-stone-600">{service.blurb}</p>
@@ -227,7 +216,7 @@ export function TemplateEditorialPortfolioV1({ content }: TemplateUiProps): Reac
         {/* Projects */}
         {data.projects.length > 0 && (
           <section id="projects">
-            <h2 className="font-serif text-2xl font-bold tracking-tight">Selected work</h2>
+            <h2 className="font-editorial text-2xl font-bold tracking-tight">Selected work</h2>
             <div className="mt-4 grid gap-4 sm:grid-cols-2">
               {data.projects.map((project, index) => (
                 <div
@@ -265,7 +254,7 @@ export function TemplateEditorialPortfolioV1({ content }: TemplateUiProps): Reac
 
         {/* Contact footer */}
         <footer id="contact" className="rounded-2xl bg-stone-900 p-6 text-stone-100 sm:p-10">
-          <h2 className="max-w-xl font-serif text-3xl font-bold leading-snug tracking-tight text-stone-50">
+          <h2 className="max-w-xl font-editorial text-3xl font-bold leading-snug tracking-tight text-stone-50">
             Let&apos;s create something awesome together
           </h2>
           <div className="mt-6 grid gap-4 text-sm sm:grid-cols-3">

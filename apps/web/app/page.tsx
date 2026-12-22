@@ -21,6 +21,7 @@ const WORKSPACE_CHECKS: readonly { label: string; detail: string }[] = [
   { label: "Media upload (Phase 7)", detail: "POST/GET/DELETE /api/v1/media + editor media picker" },
   { label: "Template completeness (Phase 8)", detail: "sticky nav + footer + skills, experience, about, reviews" },
   { label: "Template catalogue ×10 (Phase 9)", detail: "six new portfolio styles: editorial, minimal, pop, swiss, conversion, creative" },
+  { label: "Reference-grade visuals (Phase 9.1)", detail: "Google display fonts, clay SVG hero scenes, highlighted image slots" },
 ];
 
 const PENDING: readonly string[] = [
@@ -71,7 +72,7 @@ export default function HomePage(): ReactNode {
             Sign in
           </Link>
           <span className="rounded-full border border-neutral-300 px-3 py-1 font-mono text-xs text-neutral-600">
-            Phase 9
+            Phase 9.1
           </span>
         </div>
       </header>

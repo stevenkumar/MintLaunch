@@ -7,6 +7,8 @@
  */
 
 import type { ReactNode } from "react";
+import { ImageSlotMark } from "../ImagePlaceholder";
+import { CreativeHeroScene } from "./heroScenes";
 import { SOCIAL_LABELS, projectTone, toVariantData } from "./portfolioVariant";
 import type { TemplateUiProps } from "./types";
 
@@ -15,7 +17,7 @@ export function TemplateCreativePortfolioV1({ content }: TemplateUiProps): React
   const hasFeatured = data.featured.title.length > 0;
 
   return (
-    <article className="overflow-clip rounded-xl bg-[#101010] text-neutral-200 shadow-sm">
+    <article className="font-grotesk overflow-clip rounded-xl bg-[#101010] text-neutral-200 shadow-sm">
       {/* Sticky nav */}
       <nav className="sticky top-0 z-10 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-neutral-800 bg-[#101010]/90 px-6 py-3 backdrop-blur sm:px-10">
         <span className="text-sm font-extrabold tracking-tight text-white">
@@ -40,7 +42,7 @@ export function TemplateCreativePortfolioV1({ content }: TemplateUiProps): React
           <p className="font-mono text-xs uppercase tracking-widest text-teal-400">
             {data.hero.role}
           </p>
-          <h1 className="mt-3 text-4xl font-black leading-tight tracking-tight text-white sm:text-5xl">
+          <h1 className="mt-3 text-4xl font-black leading-tight tracking-tight text-white sm:text-6xl">
             Hi, I&apos;m {data.hero.name}
           </h1>
           {data.hero.headline.length > 0 && (
@@ -64,28 +66,10 @@ export function TemplateCreativePortfolioV1({ content }: TemplateUiProps): React
           </div>
         </div>
 
-        {/* Illustrated panel (CSS scene — swap for an asset later) */}
-        <div className="relative min-h-56 overflow-hidden rounded-3xl bg-gradient-to-br from-teal-400 to-sky-500 sm:min-h-72">
-          <div className="absolute -bottom-10 -right-6 h-44 w-44 rounded-full bg-teal-300/70" />
-          <div className="absolute left-6 top-8 h-32 w-40 rounded-2xl bg-[#101010] p-3 shadow-xl">
-            <div className="flex gap-1.5">
-              <span className="h-2 w-2 rounded-full bg-teal-400" />
-              <span className="h-2 w-2 rounded-full bg-neutral-700" />
-              <span className="h-2 w-2 rounded-full bg-neutral-700" />
-            </div>
-            <div className="mt-3 h-2.5 w-3/4 rounded bg-teal-400" />
-            <div className="mt-2 h-2 w-full rounded bg-neutral-800" />
-            <div className="mt-1.5 h-2 w-5/6 rounded bg-neutral-800" />
-          </div>
-          <span className="absolute right-8 top-10 rounded-xl bg-[#101010] px-3 py-2 font-mono text-xs font-bold text-teal-300 shadow">
-            {"</>"}
-          </span>
-          <span className="absolute bottom-12 right-16 rounded-xl bg-white px-3 py-2 font-mono text-xs font-bold text-neutral-950 shadow">
-            {"{ }"}
-          </span>
-          <span className="absolute bottom-6 left-10 rounded-full bg-[#101010] px-3 py-1.5 text-[11px] font-bold text-teal-300">
-            make it speak
-          </span>
+        {/* Clay hero scene (swap for a raster asset later if desired) */}
+        <div className="relative min-h-56 overflow-hidden rounded-3xl sm:min-h-72">
+          <CreativeHeroScene />
+          <ImageSlotMark label="Hero image" accent="#2dd4bf" dark />
         </div>
       </header>
 
@@ -160,6 +144,7 @@ export function TemplateCreativePortfolioV1({ content }: TemplateUiProps): React
                   <div className="mt-2 h-2 w-full rounded bg-neutral-800" />
                   <div className="mt-1.5 h-2 w-4/5 rounded bg-neutral-800" />
                 </div>
+                <ImageSlotMark label="Featured image" accent="#0f766e" />
               </div>
               <div className="p-6 sm:p-8">
                 <p className="font-mono text-[11px] uppercase tracking-widest text-teal-400">

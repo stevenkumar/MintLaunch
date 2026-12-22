@@ -19,7 +19,7 @@ Read this end to end **before** creating, editing or deleting any file.
 | What it is | A global **white-label website template** and **instant-preview** platform |
 | Shape | npm-workspaces monorepo |
 
-### Current phase: **Phase 9 — Template catalogue expansion (complete, gated 2026-12-22)**
+### Current phase: **Phase 9.1 — reference-grade visuals (complete, gated 2026-12-23)**
 
 No further phase is scheduled. Notifications remain explicitly out of scope
 until the user schedules them.
@@ -622,6 +622,62 @@ git status                 # must show NO .env staged
 
 No Prisma migration is expected in Phase 9 — six rows were added to
 `Template` through the idempotent seed; no table, column or enum moved.
+
+Phase 9.1 (reference-grade visuals) is complete and its gate passed:
+
+1. Display typography via `next/font/google` in `apps/web/app/layout.tsx`:
+   Fraunces, Archivo and Space Grotesk loaded with `variable` + `display:
+   "swap"`. The variables are declared on `<html>` (not `<body>`) because the
+   `@theme` utilities in `globals.css` are emitted on `:root` — a custom
+   property `var()` only resolves on the element where both sides are in
+   scope. `globals.css` defines `font-editorial` (Fraunces), `font-swiss`
+   (Archivo) and `font-grotesk` (Space Grotesk); the six Phase-9 templates
+   each root in one of them (editorial/minimal → editorial, swiss → swiss,
+   pop/conversion/creative → grotesk).
+2. Hand-built clay-style SVG hero scenes in
+   `apps/web/components/templates/heroScenes.tsx` (one per Phase-9 template,
+   shared `ClayFace` helper, unique gradient IDs, `role="img"` +
+   aria-label). Image generation was unavailable, so these are drop-in
+   replacements: a raster asset later swaps at the same JSX position.
+3. **Image-slot highlighting**: `apps/web/components/ImagePlaceholder.tsx`
+   exports `ImagePlaceholder` (dashed frame + icon + label, fills an
+   image-shaped block) and `ImageSlotMark` (pointer-transparent dashed inset
+   + corner chip, overlays a panel that already has art). Every section that
+   is meant to hold a real image renders one: hero panels and featured
+   visuals in the six Phase-9 templates ("Hero image" / "Featured image"),
+   the SaaS screenshot fallback, the agency work-cover fallback and every
+   `/templates` catalogue card ("Thumbnail goes here").
+4. Seed no longer references PNGs that were never shipped
+   (`/templates/**.png` cleared for `hero.screenshot` and `work[].cover`),
+   so those slots render the highlight instead of a broken `<img>`.
+   `prisma/sweep-broken-images.ts` is the idempotent one-off that cleared
+   the same paths from existing `SiteInstance.customData` rows.
+5. `apps/web/app/icon.svg` (Next file convention) replaces the missing
+   favicon — the `/favicon.ico` 404s are gone.
+6. Display type scale raised to `sm:text-6xl` on the six hero headlines.
+7. No change to the locked verticals, the API surface, the envelope, the
+   Prisma schema or the mandatory UI states.
+
+### Phase 9.1 gate (reference-grade visuals)
+
+```powershell
+# same install steps as Phase 9, then:
+npm run typecheck            # shared + api + web, 0 errors
+npm run lint                 # 0 errors, 0 warnings
+npm run build                # all three workspaces
+Set-Location apps/api; npm run db:seed; Set-Location ..\..   # still 10 rows, idempotent
+# web browser checks (fresh tab, console level=error):
+#   /templates -> 10 cards, each "Thumbnail goes here" slot highlighted
+#   /preview/<six phase-9 slugs> -> Fraunces/Archivo/Space Grotesk computed
+#     on <article>, hero "Hero image" chip + dashed frame visible,
+#     featured "Featured image" chip on the five templates that have one,
+#     0 console errors (favicon.ico and /templates/**.png 404s gone)
+#   SaaS preview with empty hero.screenshot -> "Product screenshot goes here"
+git status                 # must show NO .env staged
+```
+
+No Prisma migration is expected in Phase 9.1 — seed JSON and site
+`customData` values changed only; no table, column or enum moved.
 
 ---
 

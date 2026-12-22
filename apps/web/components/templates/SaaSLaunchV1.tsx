@@ -7,6 +7,7 @@
  */
 
 import type { ReactNode } from "react";
+import { ImagePlaceholder } from "../ImagePlaceholder";
 import { rec, recList, strList, txt } from "./coerce";
 import type { TemplateUiProps } from "./types";
 
@@ -148,18 +149,14 @@ export function TemplateSaaSLaunchV1({ content }: TemplateUiProps): ReactNode {
               className="block max-h-[28rem] w-full object-cover object-top"
             />
           ) : (
-            <div className="space-y-2 p-4">
-              <div className="h-3 w-1/3 rounded bg-neutral-800" />
-              <div className="h-2.5 w-2/3 rounded bg-neutral-800" />
-              <div
-                className="h-24 rounded-lg"
-                style={{ background: `linear-gradient(120deg, ${data.accent}40, transparent)` }}
+            <div className="p-4">
+              <ImagePlaceholder
+                label="Product screenshot goes here"
+                hint="Set hero.screenshot in the editor — the framed shot renders here."
+                accent={data.accent}
+                dark
+                className="min-h-48"
               />
-              <div className="grid grid-cols-3 gap-2">
-                <div className="h-10 rounded bg-neutral-800" />
-                <div className="h-10 rounded bg-neutral-800" />
-                <div className="h-10 rounded bg-neutral-800" />
-              </div>
             </div>
           )}
         </div>

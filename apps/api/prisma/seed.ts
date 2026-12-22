@@ -442,9 +442,11 @@ const templates: TemplateSeed[] = [
           { title: "Motion & video", blurb: "Product films, explainers and social cutdowns that stay on brand." },
         ],
         work: [
-          { client: "Vantage Health", title: "Repositioning a clinic network for national growth", url: "https://example.com/work/vantage", cover: "/templates/studio-agency-v1/work-vantage.png" },
-          { client: "Loop Finance", title: "A launch site that doubled demo requests", url: "https://example.com/work/loop", cover: "/templates/studio-agency-v1/work-loop.png" },
-          { client: "Kettle & Co", title: "Packaging and identity for a DTC coffee brand", url: "https://example.com/work/kettle", cover: "/templates/studio-agency-v1/work-kettle.png" },
+          // Covers are empty on purpose: the work rows render the highlighted
+          // "cover image goes here" slot until real art is uploaded.
+          { client: "Vantage Health", title: "Repositioning a clinic network for national growth", url: "https://example.com/work/vantage", cover: "" },
+          { client: "Loop Finance", title: "A launch site that doubled demo requests", url: "https://example.com/work/loop", cover: "" },
+          { client: "Kettle & Co", title: "Packaging and identity for a DTC coffee brand", url: "https://example.com/work/kettle", cover: "" },
         ],
         testimonials: [
           { quote: "Northline shipped in eight weeks what our previous agency scoped for six months.", author: "Priya Nair", company: "Vantage Health" },
@@ -649,7 +651,9 @@ const templates: TemplateSeed[] = [
           subheadline: "Pulseline gives on-call teams a live incident timeline, automatic status pages and a post-mortem that writes itself.",
           ctaLabel: "Start free trial",
           ctaHref: "https://example.com/pulseline/signup",
-          screenshot: "/templates/saas-launch-v1/hero.png",
+          // No stock art ships with the template — an empty screenshot renders
+          // the highlighted "image goes here" slot (docs/AGENTS.md Phase 9.1).
+          screenshot: "",
         },
         features: [
           { title: "Live incident timeline", blurb: "Every action, alert and decision stamped on one shared timeline.", icon: "timeline" },
