@@ -9,7 +9,9 @@
 
 import type { LeadInboxItem, LeadReceipt, LeadStatus } from "@mintlaunch/shared";
 import { prisma } from "../../db/prisma";
+import { logger } from "../../core/utils/logger";
 import { httpError } from "../../core/utils/response";
+import { notifyNewLead } from "./lead.notify";
 
 /** Lead rows are always shown with their site's slug and template name. */
 const inboxInclude = {
@@ -48,7 +50,7 @@ function toInboxItem(lead: InboxLead): LeadInboxItem {
 }
 
 export interface CreateLeadInput {
-  siteSlug: string;
+  siteSlug?: string | undefined;
   name: string;
   email: string;
   phone?: string | undefined;
@@ -57,13 +59,33 @@ export interface CreateLeadInput {
 }
 
 export async function createLead(input: CreateLeadInput): Promise<LeadReceipt> {
-  const site = await prisma.siteInstance.findUnique({
-    where: { slug: input.siteSlug },
-    select: { id: true, status: true },
-  });
+  const siteSelect = {
+    id: true,
+    slug: true,
+    status: true,
+    template: { select: { name: true } },
+    owner: { select: { email: true } },
+  } as const;
+
+  const site = input.siteSlug
+    ? await prisma.siteInstance.findUnique({
+        where: { slug: input.siteSlug },
+        select: siteSelect,
+      })
+    : input.source === "CUSTOM_DESIGN"
+      ? await prisma.siteInstance.findFirst({
+          where: { status: { in: ["PREVIEW", "LIVE"] } },
+          orderBy: { createdAt: "asc" },
+          select: siteSelect,
+        })
+      : null;
 
   if (site === null || (site.status !== "PREVIEW" && site.status !== "LIVE")) {
-    throw httpError.notFound(`No site exists with slug '${input.siteSlug}'.`);
+    throw httpError.notFound(
+      input.siteSlug
+        ? `No site exists with slug '${input.siteSlug}'.`
+        : "No active showcase site is available to attach this custom request.",
+    );
   }
 
   const lead = await prisma.launchLead.create({
@@ -78,9 +100,23 @@ export async function createLead(input: CreateLeadInput): Promise<LeadReceipt> {
     },
   });
 
+  void notifyNewLead({
+    lead,
+    site: {
+      slug: site.slug,
+      templateName: site.template.name,
+      owner: site.owner,
+    },
+  }).catch((error: unknown) => {
+    logger.warn("lead notification dispatch failed", {
+      leadId: lead.id,
+      reason: error instanceof Error ? error.message : String(error),
+    });
+  });
+
   return {
     id: lead.id,
-    siteSlug: input.siteSlug,
+    siteSlug: site.slug,
     status: lead.status,
     createdAt: lead.createdAt.toISOString(),
   };

@@ -6,15 +6,20 @@
 import { z } from "zod";
 import { LeadStatus } from "@mintlaunch/shared";
 
-/** `POST /api/v1/leads` — public capture from a preview or live site. */
-export const createLeadSchema = z.object({
-  siteSlug: z.string().trim().min(1).max(120),
-  name: z.string().trim().min(1, "Name is required.").max(120),
-  email: z.string().trim().toLowerCase().email().max(254),
-  phone: z.string().trim().min(1).max(30).optional(),
-  message: z.string().trim().min(1).max(2000).optional(),
-  source: z.string().trim().min(1).max(120).optional(),
-});
+/** `POST /api/v1/leads` — public capture from a preview, live site, or `/custom`. */
+export const createLeadSchema = z
+  .object({
+    siteSlug: z.string().trim().min(1).max(120).optional(),
+    name: z.string().trim().min(1, "Name is required.").max(120),
+    email: z.string().trim().toLowerCase().email().max(254),
+    phone: z.string().trim().min(1).max(30).optional(),
+    message: z.string().trim().min(1).max(2000).optional(),
+    source: z.string().trim().min(1).max(120).optional(),
+  })
+  .refine((data) => Boolean(data.siteSlug) || data.source === "CUSTOM_DESIGN", {
+    message: "siteSlug is required.",
+    path: ["siteSlug"],
+  });
 
 /** `GET /api/v1/leads` query — optional narrow to one of the caller's sites. */
 export const listLeadsQuerySchema = z.object({
