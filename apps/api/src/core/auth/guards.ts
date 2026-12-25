@@ -70,3 +70,21 @@ export function optionalAuth(req: Request, _res: Response, next: NextFunction): 
     next(httpError.unauthorized("The access token is invalid or expired."));
   }
 }
+
+/**
+ * Enforce that the authenticated caller holds one of `allowedRoles`.
+ * Must run after `requireAuth` (reads `req.auth`).
+ */
+export function requireRole(...allowedRoles: string[]) {
+  return (req: Request, _res: Response, next: NextFunction): void => {
+    if (!req.auth) {
+      next(httpError.unauthorized("Authentication required."));
+      return;
+    }
+    if (!allowedRoles.includes(req.auth.role)) {
+      next(httpError.forbidden("Insufficient permissions"));
+      return;
+    }
+    next();
+  };
+}
