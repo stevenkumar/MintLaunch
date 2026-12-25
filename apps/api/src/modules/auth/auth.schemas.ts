@@ -30,3 +30,8 @@ export const loginSchema = z.object({
 export const refreshSchema = z.object({
   refreshToken: z.string().min(1, "refreshToken is required.").max(512),
 });
+
+/** `POST /api/v1/auth/google` — Google Identity Services credential (ID token). */
+export const googleAuthSchema = z.object({
+  idToken: z.string().trim().min(10, "Google ID token is required.").max(4096),
+});

@@ -10,7 +10,7 @@
 import { Router, type Request, type Response } from "express";
 import { requireAuth } from "../../core/auth/guards";
 import { httpError, sendSuccess } from "../../core/utils/response";
-import { loginSchema, refreshSchema, registerSchema } from "./auth.schemas";
+import { googleAuthSchema, loginSchema, refreshSchema, registerSchema } from "./auth.schemas";
 import * as authService from "./auth.service";
 
 const router = Router();
@@ -26,6 +26,13 @@ router.post("/register", async (req: Request, res: Response): Promise<void> => {
 router.post("/login", async (req: Request, res: Response): Promise<void> => {
   const input = loginSchema.parse(req.body);
   const session = await authService.login(input);
+  sendSuccess(res, session);
+});
+
+/** POST /api/v1/auth/google — verify Google ID token and issue a MintLaunch session. */
+router.post("/google", async (req: Request, res: Response): Promise<void> => {
+  const { idToken } = googleAuthSchema.parse(req.body);
+  const session = await authService.loginWithGoogle(idToken);
   sendSuccess(res, session);
 });
 
