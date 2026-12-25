@@ -14,3 +14,4 @@ export * from "./sites";
 export * from "./leads";
 export * from "./fields";
 export * from "./media";
+export * from "./settings";

@@ -52,3 +52,27 @@ export interface TemplateDetail extends TemplateSummary {
   createdAt: string;
   updatedAt: string;
 }
+
+export type BudgetTier = "Starter" | "Pro" | "Signature";
+
+/**
+ * Derive a template's budget tier from its INR price (with USD fallback):
+ * - Starter: <= 2999 INR (<= $39)
+ * - Pro: 3000–5999 INR ($40–$79)
+ * - Signature: >= 6000 INR (>= $80)
+ */
+export function getBudgetTier(basePriceInr: string, basePriceUsd?: string): BudgetTier {
+  const inr = Number(basePriceInr);
+  if (Number.isFinite(inr) && inr > 0) {
+    if (inr <= 2999) return "Starter";
+    if (inr <= 5999) return "Pro";
+    return "Signature";
+  }
+  const usd = Number(basePriceUsd ?? "");
+  if (Number.isFinite(usd) && usd > 0) {
+    if (usd <= 39) return "Starter";
+    if (usd <= 79) return "Pro";
+    return "Signature";
+  }
+  return "Pro";
+}
