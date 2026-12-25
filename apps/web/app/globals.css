@@ -1,8 +1,10 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 /*
  * Template display faces (Phase 9.1). The --font-* variables are emitted by
- * next/font/google on <body>; each template root opts in with one of these
+ * next/font/google on <html>; each template root opts in with one of these
  * utilities so the catalogue keeps its per-template typography.
  */
 @theme {
@@ -11,18 +13,26 @@
   --font-grotesk: var(--font-space-grotesk), "Trebuchet MS", sans-serif;
 }
 
-/*
- * Phase 1 ships a static placeholder with no data fetching, so the four
- * mandatory UI states (Loading / Empty / Error / Offline-Retry) defined in
- * docs/AGENTS.md §6 are not exercised yet. The first view that fetches
- * anything must implement all four.
- */
-
 :root {
-  --ml-background: #fbfbfd;
-  --ml-foreground: #101014;
-  --ml-accent: #00b96b;
-  --ml-muted: #6b6b76;
+  --ml-bg: #fafafa;
+  --ml-surface: #ffffff;
+  --ml-surface-elevated: #f4f4f5;
+  --ml-fg: #09090b;
+  --ml-muted: #52525b;
+  --ml-border: #e4e4e7;
+  --ml-accent: #059669;
+  --ml-accent-soft: rgba(5, 150, 105, 0.12);
+}
+
+.dark {
+  --ml-bg: #09090b;
+  --ml-surface: #111113;
+  --ml-surface-elevated: #18181b;
+  --ml-fg: #fafafa;
+  --ml-muted: #a1a1aa;
+  --ml-border: rgba(255, 255, 255, 0.1);
+  --ml-accent: #10b981;
+  --ml-accent-soft: rgba(16, 185, 129, 0.14);
 }
 
 html {
@@ -30,8 +40,8 @@ html {
 }
 
 body {
-  background-color: var(--ml-background);
-  color: var(--ml-foreground);
+  background-color: var(--ml-bg);
+  color: var(--ml-fg);
   font-feature-settings: "cv11", "ss01";
   text-rendering: optimizeLegibility;
 }
