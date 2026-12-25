@@ -16,8 +16,11 @@ import { ERROR_CODES } from "@mintlaunch/shared";
 import { prisma } from "./db/prisma";
 import { corsOrigins } from "./env";
 import authRoutes from "./modules/auth/auth.routes";
+import adminRoutes from "./modules/admin/admin.routes";
 import leadRoutes from "./modules/leads/lead.routes";
 import mediaRoutes from "./modules/media/media.routes";
+import paymentRoutes from "./modules/payments/payment.routes";
+import settingsRoutes from "./modules/settings/settings.routes";
 import siteRoutes from "./modules/sites/site.routes";
 import templateRoutes from "./modules/templates/template.routes";
 import {
@@ -57,6 +60,9 @@ export function createApp(): Express {
   app.use("/api/v1/sites", siteRoutes);
   app.use("/api/v1/leads", leadRoutes);
   app.use("/api/v1/media", mediaRoutes);
+  app.use("/api/v1/payments", paymentRoutes);
+  app.use("/api/v1/settings", settingsRoutes);
+  app.use("/api/v1/admin", adminRoutes);
   // Stored uploads (Phase 7) — mounted after the API so a stray /uploads
   // path can never shadow a route, and before 404 so real files resolve.
   app.use("/uploads", uploadsStatic());
